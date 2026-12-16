@@ -493,3 +493,9 @@ select.inline { width: auto; padding: .35rem .55rem; font-size: .8rem; }
   .rm-span { grid-column: 1 / -1; order: 2; }
 }
 @media (max-width: 620px) { .pagebar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem .8rem; } .pagebar .tabs { grid-column: 1 / -1; min-width: 0; } .chart-box:has(#ch-doktor), .chart-box:has(#ch-dok29) { height: 520px; } .chart-box:has(#ch-jft-jenis) { height: 400px; } }
+
+@media (min-width: 761px) and (max-width: 1320px) {
+  .rm-row { grid-template-columns: minmax(10.5rem, 1.6fr) 4.4rem repeat(4, minmax(3.2rem, 1fr)) 6.2rem; min-width: 0; }
+  .rm-row > * { padding-inline: .4rem; } .rm-cell { padding-inline: 1px !important; } .rm-name { gap: .55rem; } .rm-span > span { font-size: .78rem; } .rm-to { font-size: .84rem; overflow-wrap: anywhere; }
+  .meter-head { flex-wrap: wrap; }
+}
