@@ -327,7 +327,33 @@ const pts = chart.getDatasetMeta(0).data.map((e) => ({ x: e.x, y: e.y, r: (e.opt
     renderAll();
   });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!document.documentElement.dataset.theme) { drawThemeBtn(); renderAll(); } });
-  $('btn-print').addEventListener('click', () => window.print());
+  // Cetak: buka semua halaman dan tab dalam mode terang, pakai tata letak desktop, lalu gambar ulang grafik selebar kertas
+  let sebelumCetak = null;
+  const siapCetak = () => {
+    if (sebelumCetak) return;
+    const akar = document.documentElement; const media = [];
+    [...document.styleSheets].forEach((s) => {
+      let aturan = []; try { aturan = [...s.cssRules]; } catch (e) { /* lembar gaya dari luar */ }
+      aturan.forEach((r) => { if (r.media && /-width/.test(r.media.mediaText)) { media.push([r.media, r.media.mediaText]); r.media.mediaText = 'not all'; } });
+    });
+    sebelumCetak = { tema: akar.dataset.theme, anim: window.Chart && Chart.defaults.animation, media };
+    akar.dataset.theme = 'light'; akar.classList.add('cetak');
+    document.querySelectorAll('.kpi-num').forEach((n) => { if (n._f) n.textContent = n._f(+n.dataset.v); });
+    if (window.Chart) Chart.defaults.animation = false;
+    renderAll();
+  };
+  const usaiCetak = () => {
+    if (!sebelumCetak) return;
+    const akar = document.documentElement; const s = sebelumCetak; sebelumCetak = null;
+    s.media.forEach(([m, teks]) => { m.mediaText = teks; });
+    if (s.tema) akar.dataset.theme = s.tema; else delete akar.dataset.theme;
+    akar.classList.remove('cetak');
+    if (window.Chart) Chart.defaults.animation = s.anim;
+    renderAll();
+  };
+  $('btn-print').addEventListener('click', () => { siapCetak(); setTimeout(() => window.print(), 500); });
+  window.addEventListener('beforeprint', siapCetak);
+  window.addEventListener('afterprint', usaiCetak);
   drawThemeBtn();
   applyDefaults();
 
@@ -394,7 +420,7 @@ const pts = chart.getDatasetMeta(0).data.map((e) => ({ x: e.x, y: e.y, r: (e.opt
   if (!reduce) {
     document.querySelectorAll('.kpi-num').forEach((n) => {
       const v = +n.dataset.v; const t0 = performance.now();
-      const step = (t) => { const p = Math.min(1, (t - t0) / 900); const e = 1 - (1 - p) ** 3; n.textContent = n._f === nf ? nf(Math.round(v * e)) : pf(v * e); if (p < 1) requestAnimationFrame(step); };
+      const step = (t) => { const p = sebelumCetak ? 1 : Math.min(1, (t - t0) / 900); const e = 1 - (1 - p) ** 3; n.textContent = n._f === nf ? nf(Math.round(v * e)) : pf(v * e); if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     });
   }

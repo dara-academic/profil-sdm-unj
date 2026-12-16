@@ -239,16 +239,31 @@ select { width: 100%; padding: .55rem .65rem; border: 1px solid var(--line); bor
 }
 @media (max-width: 560px) { .pagecount { display: none; } .pagebar h1 { font-size: 1.15rem; } }
 
+@page { size: A3 landscape; margin: 10mm; }
 @media print {
-  .app { display: block; }
-  .side, .pagebar-tools { display: none; }
-  .pagebar { position: static; }
-  .page { display: grid !important; break-after: page; animation: none; }
-  .tab { display: grid !important; break-inside: auto; }
-  .tab::before { content: attr(data-title); font-weight: 700; font-size: 1.05rem; }
-  .tabs { display: none !important; }
-  .card, .kpi { box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .side, .pagebar { display: none; }
 }
+/* Kelas cetak dipasang app.js sebelum mencetak, supaya ukuran grafik dihitung untuk kertas */
+html.cetak, html.cetak body { background: #fff; }
+html.cetak .app { display: block; }
+html.cetak :is(.side, .pagebar, .toolbar, .btn-ghost, .seg) { display: none !important; }
+html.cetak .main { width: 1500px; }
+html.cetak .content { padding: 0; }
+html.cetak .page { display: grid; animation: none; break-before: page; }
+html.cetak .page:first-of-type { break-before: auto; }
+html.cetak .page::before { content: attr(data-title); font-size: 1.5rem; font-weight: 700; }
+html.cetak .tab { display: grid; animation: none; }
+html.cetak .tab::before { content: attr(data-title); font-weight: 700; font-size: 1.05rem; color: var(--brand); break-after: avoid; }
+html.cetak :is(.card, .kpi, .hero) { box-shadow: none; break-inside: avoid; }
+html.cetak .card:has(.table-wrap.tall) { break-inside: auto; }
+html.cetak :is(.table-wrap, .table-wrap.tall) { overflow: visible; max-height: none; }
+html.cetak .tbl th { position: static !important; }
+html.cetak .tbl tr { break-inside: avoid; }
+html.cetak .chart-box { overflow: hidden; }
+html.cetak .kpi { grid-template-columns: minmax(0, 1fr); }
+html.cetak .spark { position: relative; min-width: 0; overflow: hidden; }
+html.cetak .hero * { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .page { animation: none; } .bar > span { transition: none; } * { scroll-behavior: auto !important; } }
 
 /* Komponen dashboard akreditasi */
