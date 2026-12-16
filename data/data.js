@@ -78,7 +78,7 @@ window.SDM_DATA = {
    "rumus": "(GB + LK + L + AA) ÷ dosen tetap; untuk unggul (GB + LK) ÷ dosen tetap",
    "ambang_terakreditasi": "Minimal 90%",
    "ambang_unggul": "(GB + LK) minimal 30% (PTNBH)",
-   "capaian": "99,4% berjabatan akademik (1.224 dari 1.231). GB + LK 30,1% (371 orang)",
+   "capaian": "99,4% memiliki jabatan akademik (1.224 dari 1.231). GB + LK 30,1% (371 orang)",
    "status_terakreditasi": "Memenuhi",
    "status_unggul": "Memenuhi",
    "sumber_capaian": "DUK Dosen Desember 2026",
@@ -3756,44 +3756,79 @@ window.SDM_DATA = {
    {
     "kode": "D1",
     "program": "Penetapan jabatan akademik pertama",
-    "sasaran": "7 dosen yang belum berjabatan memperoleh jabatan akademik pertama; proporsi dosen berjabatan akademik tetap di atas 95%",
-    "kegiatan": "Inventarisasi berkas per fakultas, klinik pengusulan, penetapan sesuai kewenangan PTNBH, pemutakhiran SISTER dan PDDikti"
+    "sasaran": "7 dosen yang belum memiliki jabatan memperoleh jabatan akademik pertama; proporsi dosen yang memiliki jabatan akademik tetap di atas 95%",
+    "kegiatan": "Inventarisasi berkas per fakultas, klinik pengusulan, penetapan sesuai kewenangan PTNBH, pemutakhiran SISTER dan PDDikti",
+    "langkah": [
+     "Inventarisasi berkas per fakultas",
+     "Klinik pengusulan",
+     "Penetapan sesuai kewenangan PTNBH",
+     "Pemutakhiran SISTER dan PDDikti"
+    ]
    },
    {
     "kode": "D2",
     "program": "Studi lanjut doktoral",
     "sasaran": "Sekitar 38 doktor baru per tahun selama 2027–2029",
-    "kegiatan": "Pemetaan dosen S2, skema pendanaan SFD, BPPTNBH, dan donor lain, pemantauan studi setiap semester"
+    "kegiatan": "Pemetaan dosen S2, skema pendanaan SFD, BPPTNBH, dan donor lain, pemantauan studi setiap semester",
+    "langkah": [
+     "Pemetaan dosen S2",
+     "Skema pendanaan SFD, BPPTNBH, dan donor lain",
+     "Pemantauan studi setiap semester"
+    ]
    },
    {
     "kode": "D3",
     "program": "Percepatan Guru Besar",
     "sasaran": "Sekitar 28 Guru Besar baru per tahun selama 2027–2029 dari 170 Lektor Kepala bergelar doktor",
-    "kegiatan": "Tim pendamping per fakultas, mentoring Guru Besar–Lektor Kepala, klinik publikasi bereputasi"
+    "kegiatan": "Tim pendamping per fakultas, mentoring Guru Besar–Lektor Kepala, klinik publikasi bereputasi",
+    "langkah": [
+     "Tim pendamping per fakultas",
+     "Mentoring Guru Besar–Lektor Kepala",
+     "Klinik publikasi bereputasi"
+    ]
    },
    {
     "kode": "D4",
     "program": "Percepatan Lektor Kepala",
     "sasaran": "Sekitar 54 Lektor Kepala baru per tahun selama 2027–2029",
-    "kegiatan": "Prioritas studi S3 bagi Lektor, pendampingan usulan bagi 142 Lektor bergelar doktor, hibah penelitian internal"
+    "kegiatan": "Prioritas studi S3 bagi Lektor, pendampingan usulan bagi 142 Lektor bergelar doktor, hibah penelitian internal",
+    "langkah": [
+     "Prioritas studi S3 bagi Lektor",
+     "Pendampingan usulan bagi 142 Lektor bergelar doktor",
+     "Hibah penelitian internal"
+    ]
    },
    {
     "kode": "D5",
     "program": "Kompetensi dan sertifikasi",
     "sasaran": "Sertifikasi kompetensi atau profesi dosen 24% (2026) sampai 30% (2029)",
-    "kegiatan": "Pelatihan pedagogi, penelitian, dan kompetensi digital; pemetaan kebutuhan sertifikasi"
+    "kegiatan": "Pelatihan pedagogi, penelitian, dan kompetensi digital; pemetaan kebutuhan sertifikasi",
+    "langkah": [
+     "Pemetaan kebutuhan sertifikasi",
+     "Pelatihan pedagogi, penelitian, dan kompetensi digital"
+    ]
    },
    {
     "kode": "D6",
     "program": "Mobilitas, praktisi, dan rekognisi",
     "sasaran": "Tridarma di PT lain 30% (2026) sampai 45% (2029); dosen praktisi industri 12% sampai 20%",
-    "kegiatan": "Penugasan dosen ke industri dan PT mitra, optimalisasi kerja sama, program visiting scholar"
+    "kegiatan": "Penugasan dosen ke industri dan PT mitra, optimalisasi kerja sama, program visiting scholar",
+    "langkah": [
+     "Penugasan dosen ke industri dan PT mitra",
+     "Optimalisasi kerja sama",
+     "Program visiting scholar"
+    ]
    },
    {
     "kode": "D7",
     "program": "Manajemen kinerja dan kesejahteraan",
     "sasaran": "Penilaian kinerja berbasis BKD dan remunerasi berbasis kinerja",
-    "kegiatan": "BKD sebagai dasar penilaian kinerja, verifikasi beban lebih, sinkronisasi jabatan di SISTER"
+    "kegiatan": "BKD sebagai dasar penilaian kinerja, verifikasi beban lebih, sinkronisasi jabatan di SISTER",
+    "langkah": [
+     "BKD sebagai dasar penilaian kinerja",
+     "Verifikasi beban lebih",
+     "Sinkronisasi jabatan di SISTER"
+    ]
    }
   ],
   "tendik": [
@@ -3801,31 +3836,53 @@ window.SDM_DATA = {
     "kode": "T1",
     "program": "Peningkatan kualifikasi",
     "sasaran": "S1 52% dan S2 11% pada 2029; tambahan sekitar 29 tendik S2",
-    "kegiatan": "Tugas belajar dan izin belajar, kerja sama program magister terapan"
+    "kegiatan": "Tugas belajar dan izin belajar, kerja sama program magister terapan",
+    "langkah": [
+     "Tugas belajar dan izin belajar",
+     "Kerja sama program magister terapan"
+    ]
    },
    {
     "kode": "T2",
     "program": "Sertifikasi kompetensi",
     "sasaran": "Tendik bersertifikat 61% (2026) sampai 64% (2029)",
-    "kegiatan": "Skema sertifikasi teknologi informasi, keuangan, administrasi, kearsipan, dan laboratorium bersama LSP"
+    "kegiatan": "Skema sertifikasi teknologi informasi, keuangan, administrasi, kearsipan, dan laboratorium bersama LSP",
+    "langkah": [
+     "Skema sertifikasi teknologi informasi, keuangan, administrasi, kearsipan, dan laboratorium",
+     "Pelaksanaan bersama LSP"
+    ]
    },
    {
     "kode": "T3",
     "program": "Jabatan fungsional tertentu",
     "sasaran": "Menambah tendik pada jabatan fungsional tertentu dari 117 orang",
-    "kegiatan": "Pemetaan jabatan pelaksana yang dapat dialihkan, uji kompetensi jabatan fungsional"
+    "kegiatan": "Pemetaan jabatan pelaksana yang dapat dialihkan, uji kompetensi jabatan fungsional",
+    "langkah": [
+     "Pemetaan jabatan pelaksana yang dapat dialihkan",
+     "Uji kompetensi jabatan fungsional"
+    ]
    },
    {
     "kode": "T4",
     "program": "Regenerasi dan suksesi",
     "sasaran": "Pengganti tersedia bagi 52 tendik tetap yang pensiun sampai 2029",
-    "kegiatan": "Daftar posisi kunci dan calon pengganti, rotasi dan magang jabatan, transfer pengetahuan"
+    "kegiatan": "Daftar posisi kunci dan calon pengganti, rotasi dan magang jabatan, transfer pengetahuan",
+    "langkah": [
+     "Daftar posisi kunci dan calon pengganti",
+     "Rotasi dan magang jabatan",
+     "Transfer pengetahuan"
+    ]
    },
    {
     "kode": "T5",
     "program": "Penataan beban kerja",
     "sasaran": "Penempatan tendik sesuai analisis beban kerja",
-    "kegiatan": "Analisis jabatan dan beban kerja, peta jabatan, penilaian kinerja berbasis SKP"
+    "kegiatan": "Analisis jabatan dan beban kerja, peta jabatan, penilaian kinerja berbasis SKP",
+    "langkah": [
+     "Analisis jabatan dan beban kerja",
+     "Peta jabatan",
+     "Penilaian kinerja berbasis SKP"
+    ]
    }
   ],
   "target": [
@@ -4057,5 +4114,771 @@ window.SDM_DATA = {
     "nilai": "100%"
    }
   ]
+ },
+ "analisis": {
+  "usia": [
+   {
+    "kelompok": "di bawah 35",
+    "dosen": 346,
+    "doktor": 11,
+    "gb": 0,
+    "lk": 4,
+    "l": 36,
+    "aa": 304,
+    "tanpa": 2
+   },
+   {
+    "kelompok": "35–44",
+    "dosen": 324,
+    "doktor": 98,
+    "gb": 3,
+    "lk": 28,
+    "l": 157,
+    "aa": 133,
+    "tanpa": 3
+   },
+   {
+    "kelompok": "45–54",
+    "dosen": 293,
+    "doktor": 173,
+    "gb": 31,
+    "lk": 110,
+    "l": 125,
+    "aa": 25,
+    "tanpa": 2
+   },
+   {
+    "kelompok": "55–64",
+    "dosen": 223,
+    "doktor": 145,
+    "gb": 62,
+    "lk": 88,
+    "l": 68,
+    "aa": 5,
+    "tanpa": 0
+   },
+   {
+    "kelompok": "65 ke atas",
+    "dosen": 45,
+    "doktor": 45,
+    "gb": 45,
+    "lk": 0,
+    "l": 0,
+    "aa": 0,
+    "tanpa": 0
+   }
+  ],
+  "s3_jabatan": {
+   "gb": 141,
+   "lk": 170,
+   "l": 142,
+   "aa": 17,
+   "tanpa": 2
+  },
+  "jk": [
+   {
+    "jab": "gb",
+    "p": 63,
+    "l": 78
+   },
+   {
+    "jab": "lk",
+    "p": 106,
+    "l": 124
+   },
+   {
+    "jab": "l",
+    "p": 223,
+    "l": 163
+   },
+   {
+    "jab": "aa",
+    "p": 277,
+    "l": 190
+   },
+   {
+    "jab": "tanpa",
+    "p": 4,
+    "l": 3
+   }
+  ],
+  "lama": [
+   {
+    "kelompok": "di bawah 2",
+    "l_s3": 42,
+    "lk_s3": 76
+   },
+   {
+    "kelompok": "2–3",
+    "l_s3": 39,
+    "lk_s3": 36
+   },
+   {
+    "kelompok": "4–5",
+    "l_s3": 14,
+    "lk_s3": 21
+   },
+   {
+    "kelompok": "6–9",
+    "l_s3": 21,
+    "lk_s3": 9
+   },
+   {
+    "kelompok": "10 ke atas",
+    "l_s3": 25,
+    "lk_s3": 28
+   }
+  ],
+  "tmt": [
+   {
+    "tahun": 2018,
+    "gb": 2,
+    "lk": 4
+   },
+   {
+    "tahun": 2019,
+    "gb": 6,
+    "lk": 5
+   },
+   {
+    "tahun": 2020,
+    "gb": 12,
+    "lk": 2
+   },
+   {
+    "tahun": 2021,
+    "gb": 14,
+    "lk": 6
+   },
+   {
+    "tahun": 2022,
+    "gb": 15,
+    "lk": 17
+   },
+   {
+    "tahun": 2023,
+    "gb": 39,
+    "lk": 37
+   },
+   {
+    "tahun": 2024,
+    "gb": 14,
+    "lk": 44
+   },
+   {
+    "tahun": 2025,
+    "gb": 8,
+    "lk": 36
+   },
+   {
+    "tahun": 2026,
+    "gb": 10,
+    "lk": 30
+   }
+  ],
+  "arus": {
+   "cocok": 1208,
+   "keluar": 18,
+   "masuk": 11,
+   "pindah": [
+    {
+     "dari": "tanpa",
+     "ke": "aa",
+     "n": 149
+    },
+    {
+     "dari": "tanpa",
+     "ke": "l",
+     "n": 27
+    },
+    {
+     "dari": "aa",
+     "ke": "l",
+     "n": 11
+    },
+    {
+     "dari": "l",
+     "ke": "lk",
+     "n": 8
+    },
+    {
+     "dari": "l",
+     "ke": "aa",
+     "n": 8
+    },
+    {
+     "dari": "lk",
+     "ke": "l",
+     "n": 3
+    },
+    {
+     "dari": "lk",
+     "ke": "gb",
+     "n": 2
+    },
+    {
+     "dari": "lk",
+     "ke": "aa",
+     "n": 1
+    },
+    {
+     "dari": "aa",
+     "ke": "tanpa",
+     "n": 1
+    },
+    {
+     "dari": "lk",
+     "ke": "tanpa",
+     "n": 1
+    }
+   ],
+   "s3_baru": 13,
+   "s3_keluar": 7,
+   "s3_masuk": 5,
+   "s3_awal": 462,
+   "s3_akhir": 472
+  },
+  "pensiun10": [
+   {
+    "tahun": 2026,
+    "gb": 0,
+    "lk": 3,
+    "lain": 1,
+    "tendik": 1
+   },
+   {
+    "tahun": 2027,
+    "gb": 6,
+    "lk": 8,
+    "lain": 4,
+    "tendik": 22
+   },
+   {
+    "tahun": 2028,
+    "gb": 11,
+    "lk": 13,
+    "lain": 3,
+    "tendik": 15
+   },
+   {
+    "tahun": 2029,
+    "gb": 10,
+    "lk": 12,
+    "lain": 9,
+    "tendik": 14
+   },
+   {
+    "tahun": 2030,
+    "gb": 9,
+    "lk": 13,
+    "lain": 9,
+    "tendik": 17
+   },
+   {
+    "tahun": 2031,
+    "gb": 9,
+    "lk": 6,
+    "lain": 11,
+    "tendik": 18
+   },
+   {
+    "tahun": 2032,
+    "gb": 8,
+    "lk": 9,
+    "lain": 4,
+    "tendik": 13
+   },
+   {
+    "tahun": 2033,
+    "gb": 8,
+    "lk": 8,
+    "lain": 7,
+    "tendik": 21
+   },
+   {
+    "tahun": 2034,
+    "gb": 10,
+    "lk": 3,
+    "lain": 3,
+    "tendik": 26
+   },
+   {
+    "tahun": 2035,
+    "gb": 3,
+    "lk": 7,
+    "lain": 6,
+    "tendik": 20
+   },
+   {
+    "tahun": 2036,
+    "gb": 10,
+    "lk": 7,
+    "lain": 18,
+    "tendik": 23
+   }
+  ],
+  "fakultas": [
+   {
+    "kode": "FT",
+    "dosen": 209,
+    "doktor": 58,
+    "gblk": 51,
+    "gap_s3": -47,
+    "gap_gblk": -12,
+    "s3_29": 50,
+    "gblk_29": 36,
+    "muda": 34.0,
+    "calon_s3": 112,
+    "tb": 4,
+    "calon_gb": 18,
+    "siap_gb": 8,
+    "calon_lk": 23,
+    "siap_lk": 19,
+    "a_s3": 21,
+    "a_gb": 10,
+    "a_lk": 27
+   },
+   {
+    "kode": "FBS",
+    "dosen": 192,
+    "doktor": 53,
+    "gblk": 30,
+    "gap_s3": -43,
+    "gap_gblk": -28,
+    "s3_29": 45,
+    "gblk_29": 22,
+    "muda": 29.2,
+    "calon_s3": 107,
+    "tb": 9,
+    "calon_gb": 13,
+    "siap_gb": 8,
+    "calon_lk": 25,
+    "siap_lk": 20,
+    "a_s3": 20,
+    "a_gb": 7,
+    "a_lk": 29
+   },
+   {
+    "kode": "FIP",
+    "dosen": 188,
+    "doktor": 85,
+    "gblk": 60,
+    "gap_s3": -9,
+    "gap_gblk": 3,
+    "s3_29": 73,
+    "gblk_29": 49,
+    "muda": 30.9,
+    "calon_s3": 90,
+    "tb": 2,
+    "calon_gb": 23,
+    "siap_gb": 13,
+    "calon_lk": 25,
+    "siap_lk": 12,
+    "a_s3": 16,
+    "a_gb": 13,
+    "a_lk": 29
+   },
+   {
+    "kode": "FISH",
+    "dosen": 151,
+    "doktor": 55,
+    "gblk": 38,
+    "gap_s3": -21,
+    "gap_gblk": -8,
+    "s3_29": 51,
+    "gblk_29": 35,
+    "muda": 23.8,
+    "calon_s3": 80,
+    "tb": 6,
+    "calon_gb": 19,
+    "siap_gb": 10,
+    "calon_lk": 19,
+    "siap_lk": 11,
+    "a_s3": 15,
+    "a_gb": 11,
+    "a_lk": 22
+   },
+   {
+    "kode": "FMIPA",
+    "dosen": 149,
+    "doktor": 60,
+    "gblk": 50,
+    "gap_s3": -15,
+    "gap_gblk": 5,
+    "s3_29": 56,
+    "gblk_29": 44,
+    "muda": 27.5,
+    "calon_s3": 76,
+    "tb": 7,
+    "calon_gb": 19,
+    "siap_gb": 6,
+    "calon_lk": 17,
+    "siap_lk": 11,
+    "a_s3": 14,
+    "a_gb": 11,
+    "a_lk": 20
+   },
+   {
+    "kode": "FEB",
+    "dosen": 145,
+    "doktor": 53,
+    "gblk": 43,
+    "gap_s3": -20,
+    "gap_gblk": -1,
+    "s3_29": 50,
+    "gblk_29": 39,
+    "muda": 32.4,
+    "calon_s3": 84,
+    "tb": 6,
+    "calon_gb": 17,
+    "siap_gb": 11,
+    "calon_lk": 15,
+    "siap_lk": 13,
+    "a_s3": 15,
+    "a_gb": 10,
+    "a_lk": 18
+   },
+   {
+    "kode": "FIKK",
+    "dosen": 112,
+    "doktor": 58,
+    "gblk": 51,
+    "gap_s3": 2,
+    "gap_gblk": 17,
+    "s3_29": 50,
+    "gblk_29": 44,
+    "muda": 17.9,
+    "calon_s3": 40,
+    "tb": 0,
+    "calon_gb": 22,
+    "siap_gb": 9,
+    "calon_lk": 11,
+    "siap_lk": 6,
+    "a_s3": 7,
+    "a_gb": 12,
+    "a_lk": 13
+   },
+   {
+    "kode": "FPsi",
+    "dosen": 46,
+    "doktor": 11,
+    "gblk": 11,
+    "gap_s3": -12,
+    "gap_gblk": -3,
+    "s3_29": 11,
+    "gblk_29": 11,
+    "muda": 37.0,
+    "calon_s3": 34,
+    "tb": 2,
+    "calon_gb": 9,
+    "siap_gb": 4,
+    "calon_lk": 0,
+    "siap_lk": 0,
+    "a_s3": 6,
+    "a_gb": 5,
+    "a_lk": 0
+   },
+   {
+    "kode": "SPs",
+    "dosen": 39,
+    "doktor": 39,
+    "gblk": 37,
+    "gap_s3": 19,
+    "gap_gblk": 25,
+    "s3_29": 30,
+    "gblk_29": 28,
+    "muda": 0.0,
+    "calon_s3": 0,
+    "tb": 0,
+    "calon_gb": 8,
+    "siap_gb": 6,
+    "calon_lk": 2,
+    "siap_lk": 2,
+    "a_s3": 0,
+    "a_gb": 4,
+    "a_lk": 2
+   }
+  ],
+  "calon": [
+   {
+    "l": "Doktor baru",
+    "butuh": 114,
+    "siap": 36,
+    "calon": 623
+   },
+   {
+    "l": "Guru Besar baru",
+    "butuh": 83,
+    "siap": 75,
+    "calon": 148
+   },
+   {
+    "l": "Lektor Kepala baru",
+    "butuh": 160,
+    "siap": 94,
+    "calon": 137
+   }
+  ],
+  "laju": {
+   "lk": 37,
+   "gb": 11,
+   "s3": 12
+  },
+  "tb_non": 36,
+  "prodi29": [
+   {
+    "jenjang": "S3",
+    "prodi": "Teknologi Pendidikan",
+    "kini": 5,
+    "nanti": 1,
+    "gb": 4,
+    "gb29": 0
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Manajemen Lingkungan",
+    "kini": 5,
+    "nanti": 2,
+    "gb": 2,
+    "gb29": 0
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Penelitian Dan Evaluasi Pendidikan",
+    "kini": 3,
+    "nanti": 3,
+    "gb": 2,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Pendidikan Anak Usia Dini",
+    "kini": 4,
+    "nanti": 3,
+    "gb": 2,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Pendidikan Lingkungan",
+    "kini": 4,
+    "nanti": 3,
+    "gb": 2,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Linguistik Terapan",
+    "kini": 5,
+    "nanti": 3,
+    "gb": 4,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Linguistik Terapan",
+    "kini": 4,
+    "nanti": 4,
+    "gb": 2,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Pendidikan Sejarah",
+    "kini": 4,
+    "nanti": 4,
+    "gb": 0,
+    "gb29": 0
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Bimbingan Konseling",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 1,
+    "gb29": 1
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Ilmu Manajemen",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 4,
+    "gb29": 3
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Manajemen Pendidikan",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 4,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Pendidikan Bahasa Inggris",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 2,
+    "gb29": 1
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Pendidikan Dasar",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 5,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Pendidikan Fisika",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 2,
+    "gb29": 1
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Pendidikan Kependudukan dan Lingkungan Hidup",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 5,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S2",
+    "prodi": "Pendidikan Seni",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 2,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Penelitian Dan Evaluasi Pendidikan",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 4,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S1",
+    "prodi": "Ilmu Hukum",
+    "kini": 6,
+    "nanti": 4,
+    "gb": 1,
+    "gb29": 0
+   },
+   {
+    "jenjang": "D4",
+    "prodi": "Seni Kuliner dan Pengelolaan Jasa Makanan",
+    "kini": 7,
+    "nanti": 4,
+    "gb": 0,
+    "gb29": 0
+   }
+  ],
+  "doktor29": [
+   {
+    "jenjang": "S3",
+    "prodi": "Teknologi Pendidikan",
+    "kini": 5,
+    "nanti": 1,
+    "gb": 4,
+    "gb29": 0
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Pendidikan Anak Usia Dini",
+    "kini": 4,
+    "nanti": 3,
+    "gb": 2,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Linguistik Terapan",
+    "kini": 5,
+    "nanti": 3,
+    "gb": 4,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Ilmu Manajemen",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 4,
+    "gb29": 3
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Manajemen Pendidikan",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 4,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Pendidikan Dasar",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 5,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Pendidikan Kependudukan dan Lingkungan Hidup",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 5,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Penelitian Dan Evaluasi Pendidikan",
+    "kini": 5,
+    "nanti": 4,
+    "gb": 4,
+    "gb29": 4
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Ilmu Akuntansi",
+    "kini": 5,
+    "nanti": 5,
+    "gb": 2,
+    "gb29": 2
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Manajemen Bisnis",
+    "kini": 5,
+    "nanti": 5,
+    "gb": 3,
+    "gb29": 3
+   },
+   {
+    "jenjang": "S3",
+    "prodi": "Pendidikan Jasmani",
+    "kini": 6,
+    "nanti": 5,
+    "gb": 5,
+    "gb29": 4
+   }
+  ],
+  "n_prodi_duk": 120,
+  "tendik29": {
+   "n": 759,
+   "pensiun": 52,
+   "s1": 369,
+   "s2": 55,
+   "pens_s1": 15,
+   "pens_s2": 6,
+   "pens_jft": 15,
+   "jft": 117
+  }
  }
 };

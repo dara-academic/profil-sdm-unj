@@ -1,4 +1,4 @@
-/* Dashboard profil SDM UNJ: membaca window.SDM_DATA (data/data.js), menggambar sembilan halaman, grafik interaktif, dan mode terang/gelap. */
+/* Dashboard profil SDM UNJ: membaca window.SDM_DATA (data/data.js), menggambar halaman bertema dengan tab, grafik interaktif, dan mode terang/gelap. */
 (() => {
   const D = window.SDM_DATA;
   const $ = (id) => document.getElementById(id);
@@ -36,19 +36,11 @@
     g.addColorStop(0, rgba(c, a1)); g.addColorStop(1, rgba(c, a2));
     return g;
   };
-  const barGrad = (c) => (ctx) => {
-    const ch = ctx.chart; const A = ch.chartArea;
-    if (!A) return c;
-    const horiz = ch.options.indexAxis === 'y';
-    const g = horiz ? ch.ctx.createLinearGradient(A.left, 0, A.right, 0) : ch.ctx.createLinearGradient(0, A.bottom, 0, A.top);
-    g.addColorStop(0, rgba(c, .72)); g.addColorStop(1, rgba(c, 1));
-    return g;
-  };
-  /* Warna berbeda per batang: fungsi di dalam array tidak dibaca Chart.js (jadi hitam), jadi pilih warna lewat dataIndex. */
-  const barGrads = (cs) => (ctx) => barGrad(cs[ctx.dataIndex] || cs[0])(ctx);
+  const barGrad = (c) => c;
+  const barGrads = (cs) => (ctx) => cs[ctx.dataIndex % cs.length];
   if (!D) { $('lead').textContent = 'Data tidak dapat dimuat.'; return; }
   const K = D.kpi;
-  const JAB = [['gb', 'Guru Besar', '--c1'], ['lk', 'Lektor Kepala', '--c2'], ['l', 'Lektor', '--c3'], ['aa', 'Asisten Ahli', '--c4'], ['tanpa', 'Belum berjabatan', '--c5']];
+  const JAB = [['gb', 'Guru Besar', '--c1'], ['lk', 'Lektor Kepala', '--c2'], ['l', 'Lektor', '--c3'], ['aa', 'Asisten Ahli', '--c4'], ['tanpa', 'Belum memiliki jabatan', '--c5']];
   const jt = (v) => JAB.reduce((a, [k]) => a + v[k], 0);
   $('asof').textContent = `Data per ${D.meta.diperbarui}`;
 
@@ -93,8 +85,10 @@
   };
 
   /* ---------- Grafik ---------- */
+  const wrap = (t, n0 = 24, n = window.innerWidth < 700 ? Math.min(n0, 16) : n0) => t.split(' ').reduce((a, w) => { if ((a[a.length - 1] + w).length > n) a.push(w); else a[a.length - 1] = `${a[a.length - 1]} ${w}`.trim(); return a; }, ['']).filter(Boolean);
   const charts = {};
   const builders = {};
+  const tx = (ctx, t, x, y) => { ctx.save(); ctx.setLineDash([]); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = css('--panel'); ctx.strokeText(t, x, y); ctx.restore(); ctx.fillText(t, x, y); };
   const refLines = {
     id: 'refLines',
     afterDatasetsDraw(chart, _a, opts) {
@@ -116,7 +110,7 @@
           ctx.setLineDash([]);
           ctx.fillStyle = l.color || css('--ink');
           ctx.font = `600 11px ${css('--font')}`;
-          if (l.axis === 'x') { ctx.textAlign = 'left'; ctx.fillText(l.label, p + 4, A.top + 10); } else { ctx.textAlign = 'right'; ctx.fillText(l.label, A.right - 2, p - 5); }
+          if (l.axis === 'x') { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; tx(ctx, l.label, p, A.top - 3); } else { ctx.textBaseline = 'bottom'; ctx.textAlign = l.side === 'left' ? 'left' : 'right'; tx(ctx, l.label, l.side === 'left' ? A.left + 6 : A.right - 2, p - 4); }
         }
       });
       ctx.restore();
@@ -136,10 +130,30 @@
         if (meta.hidden || (opts.only != null && opts.only !== di)) return;
         meta.data.forEach((elm, i) => {
           const v = ds.data[i];
-          if (v == null || (!v && !opts.zero)) return;
+          if (v == null || typeof v === 'object' || (!v && !opts.zero)) return;
           const t = opts.format ? opts.format(v) : nf(v);
-          if (horiz) { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(t, elm.x + 6, elm.y); } else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(t, elm.x, elm.y - 5); }
+          if (horiz) { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; tx(ctx, t, elm.x + 6, elm.y); } else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; tx(ctx, t, elm.x, elm.y - 5); }
         });
+      });
+      ctx.restore();
+    },
+  };
+  const ptLabels = {
+    id: 'ptLabels',
+    afterDatasetsDraw(chart, _a, opts) {
+      if (!opts || !opts.labels) return;
+      const { ctx } = chart;
+      ctx.save(); ctx.font = `600 11px ${css('--font')}`; ctx.fillStyle = css('--ink'); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+const pts = chart.getDatasetMeta(0).data.map((e) => ({ x: e.x, y: e.y, r: (e.options.radius || 6) }));
+      const used = [];
+      const hit = (q) => used.some((u) => q[0] < u[2] && q[2] > u[0] && q[1] < u[3] && q[3] > u[1]);
+      const over = (q, i) => pts.some((p, j) => j !== i && q[0] < p.x + p.r && q[2] > p.x - p.r && q[1] < p.y + p.r && q[3] > p.y - p.r);
+      pts.forEach((p, i) => {
+        const w = ctx.measureText(opts.labels[i]).width; const h = 7;
+        const opt = [[p.x + p.r + 5, p.y], [p.x - w / 2, p.y - p.r - 9], [p.x - w / 2, p.y + p.r + 9], [p.x - p.r - 5 - w, p.y]];
+        const box = ([x, y]) => [x - 1, y - h, x + w + 1, y + h];
+        const c = opt.find((o) => !hit(box(o)) && !over(box(o), i)) || opt[0];
+        used.push(box(c)); tx(ctx, opts.labels[i], c[0], c[1]);
       });
       ctx.restore();
     },
@@ -185,6 +199,9 @@
     if (!window.Chart) return;
     Chart.defaults.font.family = css('--font');
     Chart.defaults.color = css('--muted');
+    Chart.defaults.font.size = 12;
+    Chart.defaults.locale = 'id-ID';
+    Chart.defaults.datasets.bar.maxBarThickness = 44;
     Chart.defaults.borderColor = css('--line');
     Chart.defaults.plugins.legend.labels.boxWidth = 12;
     Chart.defaults.plugins.legend.labels.boxHeight = 12;
@@ -204,12 +221,13 @@
   const chart = (id, build) => { builders[id] = build; render(id); };
   const render = (id) => {
     if (!window.Chart) return;
+    if (!$(id)) return;
     if (charts[id]) charts[id].destroy();
     charts[id] = new Chart($(id), builders[id]());
   };
   const renderAll = () => { applyDefaults(); Object.keys(builders).forEach(render); };
   const pctAxis = (min = 0, max = 100) => ({ min, max, ticks: { callback: (v) => `${v}%` }, grid: { color: css('--line') } });
-  window.Chart && Chart.register(refLines, valueLabels, centerText, gaugeMark);
+  window.Chart && Chart.register(refLines, valueLabels, centerText, gaugeMark, ptLabels);
 
   /* ---------- Navigasi halaman ---------- */
   const ICON = {
@@ -225,6 +243,10 @@
     prodi: '<path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM4 19a2 2 0 0 1 2-2h12M9 7h5"/>',
     regenerasi: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>',
     rencana: '<path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 15l2 2 5-5"/>',
+    demografi: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    diagnostik: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8 12l2-3 2 4 2-3"/>',
+    prediktif: '<path d="M3 18l5-6 4 3"/><path d="M12 15l8-10M15 5h5v5" stroke-dasharray="3 3"/>',
+    preskriptif: '<path d="M4 6h10M4 12h7M4 18h10M17 9l2 2 4-4M17 17l2 2 4-4"/>',
     tatakelola: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
   };
   const sections = [...document.querySelectorAll('.page')];
@@ -237,26 +259,45 @@
   });
   $('nav').replaceChildren(...navKids);
   const links = [...$('nav').querySelectorAll('a')];
-  let current = null;
-  const show = (page) => {
-    if (!pages.includes(page)) page = pages[0];
-    if (page === current) return;
-    current = page;
+  const ALIAS = { tren: 'jabatan/tren', doktor: 'prodi/doktor', regenerasi: 'demografi/karier' };
+  const tabsOf = (sec) => [...sec.querySelectorAll(':scope > .tab')];
+  sections.forEach((s) => tabsOf(s).forEach((t) => { t.id = `tp-${s.id.slice(3)}-${t.dataset.tab}`; t.setAttribute('role', 'tabpanel'); t.setAttribute('aria-label', t.dataset.title); }));
+  let current = null; let curTab = null;
+  if (document.fonts && document.fonts.load) Promise.all(['400', '600'].map((w) => document.fonts.load(`${w} 12px "Plus Jakarta Sans"`))).then(() => Object.keys(charts).forEach(render)).catch(() => {});
+  const show = (hash) => {
+    const [p0, t0] = (ALIAS[hash] || hash || '').split('/');
+    const page = pages.includes(p0) ? p0 : pages[0];
     const sec = $(`pg-${page}`);
+    const tabs = tabsOf(sec);
+    const tab = tabs.find((t) => t.dataset.tab === t0) || tabs[0] || null;
+    if (page === current && tab === curTab) return;
+    const samePage = page === current;
+    current = page; curTab = tab;
     sections.forEach((s) => s.classList.toggle('active', s === sec));
+    tabs.forEach((t) => t.classList.toggle('active', t === tab));
     links.forEach((a) => { const on = a.getAttribute('href') === `#${page}`; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const on = links.find((a) => a.classList.contains('on'));
-    if (on && window.innerWidth <= 960) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (on && window.innerWidth <= 960) { const n = $('nav'); n.scrollLeft = on.offsetLeft - n.clientWidth / 2 + on.clientWidth / 2; }
+    $('tabs').hidden = tabs.length < 2;
+    $('tabs').replaceChildren(...tabs.map((t) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(t === tab), 'aria-controls': t.id, tabindex: t === tab ? '0' : '-1', onclick: () => { location.hash = `${page}/${t.dataset.tab}`; } }, t.dataset.title)));
     const i = pages.indexOf(page);
     $('page-title').textContent = sec.dataset.title;
     $('crumb').textContent = sec.dataset.sub;
     $('pagecount').textContent = `${i + 1} / ${pages.length}`;
     $('btn-prev').disabled = i === 0;
     $('btn-next').disabled = i === pages.length - 1;
-    document.title = `${sec.dataset.title} · Profil SDM Universitas Negeri Jakarta`;
+    document.title = `${sec.dataset.title}${tab && tabs.length > 1 ? ` · ${tab.dataset.title}` : ''} · Profil SDM Universitas Negeri Jakarta`;
+    if (samePage) { const b = $('tabs').querySelector('[aria-selected="true"]'); if (b && document.activeElement === document.body) b.focus({ preventScroll: true }); }
     window.scrollTo({ top: 0 });
-    requestAnimationFrame(() => Object.values(charts).forEach((c) => c.resize()));
+    requestAnimationFrame(() => (tab || sec).querySelectorAll('canvas').forEach((c) => charts[c.id] && charts[c.id].resize()));
   };
+  $('tabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.stopPropagation(); e.preventDefault();
+    const bs = [...$('tabs').children]; const i = bs.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+    const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.click();
+    setTimeout(() => { const b = $('tabs').querySelector('[aria-selected="true"]'); if (b) b.focus(); }, 30);
+  });
   const go = (d) => { const i = pages.indexOf(current) + d; if (i >= 0 && i < pages.length) location.hash = pages[i]; };
   $('btn-prev').addEventListener('click', () => go(-1));
   $('btn-next').addEventListener('click', () => go(1));
@@ -294,15 +335,15 @@
   const gblkKurang = Math.max(0, Math.ceil(0.3 * K.dosen) - (K.gb + K.lk));
   $('lead').replaceChildren(
     'Universitas Negeri Jakarta memiliki ', el('b', {}, `${nf(K.dosen)} dosen tetap`), ' dan ', el('b', {}, `${nf(K.tendik)} tenaga kependidikan`), '. ',
-    'Sebanyak ', el('b', {}, pf(K.doktor_pct)), ' dosen tetap bergelar doktor dan ', el('b', {}, pf(K.gblk_pct)), ' berjabatan Guru Besar atau Lektor Kepala. ',
-    'Proporsi dosen berjabatan akademik ', el('b', {}, pf(K.ja_pct)), `, naik dari ${pf(K.ja_sebelum_pct)} pada ${K.ja_sebelum_periode} setelah dosen CPNS angkatan 2025 memperoleh jabatan pertama. `,
+    'Sebanyak ', el('b', {}, pf(K.doktor_pct)), ' dosen tetap bergelar doktor dan ', el('b', {}, pf(K.gblk_pct)), ' memiliki jabatan Guru Besar atau Lektor Kepala. ',
+    'Proporsi dosen yang memiliki jabatan akademik ', el('b', {}, pf(K.ja_pct)), `, naik dari ${pf(K.ja_sebelum_pct)} pada ${K.ja_sebelum_periode} setelah dosen CPNS angkatan 2025 memperoleh jabatan pertama. `,
     'Dosen yang memenuhi BKD naik dari ', el('b', {}, pf(K.bkd_awal_pct)), ` pada ${K.bkd_awal_sem} menjadi `, el('b', {}, pf(K.bkd_pct)), ` pada ${K.bkd_sem}.`,
   );
   $('hero-meta').replaceChildren(...[
     [nf(K.dosen), 'dosen tetap'], [nf(K.tendik), 'tenaga kependidikan'], [String(D.prodi.length), 'program studi'], [String(D.doktor.length), 'program doktor'], [String(D.fakultas.filter((r) => r.nama.startsWith('Fakultas')).length), 'fakultas'], ['1', 'sekolah pascasarjana'],
   ].map(([n, l]) => el('span', {}, el('b', {}, n), ` ${l}`)));
   const GAUGES = [
-    { id: 'g-ja', l: 'Berjabatan akademik', v: K.ja_pct, thr: 90, max: 100, s: 'syarat terakreditasi ≥ 90%' },
+    { id: 'g-ja', l: 'Memiliki jabatan akademik', v: K.ja_pct, thr: 90, max: 100, s: 'syarat terakreditasi ≥ 90%' },
     { id: 'g-gblk', l: 'Guru Besar + Lektor Kepala', v: K.gblk_pct, thr: 30, max: 50, s: 'syarat unggul ≥ 30%' },
     { id: 'g-dok', l: 'Bergelar doktor', v: K.doktor_pct, thr: 50, max: 100, s: 'syarat unggul ≥ 50%' },
     { id: 'g-bkd', l: 'Memenuhi BKD', v: K.bkd_pct, thr: 95, max: 100, s: `semester ${K.bkd_sem}` },
@@ -323,14 +364,14 @@
   const SPARK = {
     'Dosen tetap': TJs.filter((r) => !r.sumber.startsWith('PDDikti')).map((r) => tjTot(r)),
     'Guru Besar + Lektor Kepala': TJs.filter((r) => !r.sumber.startsWith('PDDikti')).map((r) => +pc(r.guru_besar + r.lektor_kepala, tjTot(r)).toFixed(1)),
-    'Berjabatan akademik': TJs.filter((r) => !r.sumber.startsWith('PDDikti')).map((r) => +pc(tjTot(r) - r.belum_berjabatan, tjTot(r)).toFixed(1)),
+    'Memiliki jabatan akademik': TJs.filter((r) => !r.sumber.startsWith('PDDikti')).map((r) => +pc(tjTot(r) - r.belum_berjabatan, tjTot(r)).toFixed(1)),
     'Memenuhi BKD': D.bkd.ringkas.map((r) => +pc(r.memenuhi, r.dosen).toFixed(1)),
   };
   const kpis = [
     { l: 'Dosen tetap', v: K.dosen, f: nf, s: 'PNS, PPPK, dan tetap PTNBH', p: 'fakultas', t: 'mute' },
-    { l: 'Bergelar doktor', v: K.doktor_pct, f: pf, s: `${nf(K.doktor)} dosen · unggul ≥ 50%`, p: 'tren', t: K.doktor_pct >= 50 ? 'ok' : 'warn', bar: [K.doktor_pct, 50] },
+    { l: 'Bergelar doktor', v: K.doktor_pct, f: pf, s: `${nf(K.doktor)} dosen · unggul ≥ 50%`, p: 'demografi/karier', t: K.doktor_pct >= 50 ? 'ok' : 'warn', bar: [K.doktor_pct, 50] },
     { l: 'Guru Besar + Lektor Kepala', v: K.gblk_pct, f: pf, s: `${K.gb} GB · ${K.lk} LK · unggul ≥ 30%`, p: 'jabatan', t: K.gblk_pct >= 30 ? 'ok' : 'warn', bar: [K.gblk_pct, 30] },
-    { l: 'Berjabatan akademik', v: K.ja_pct, f: pf, s: `${K.tanpa_jabatan} belum berjabatan · syarat ≥ 90%`, p: 'jabatan', t: K.ja_pct >= 90 ? 'ok' : 'bad', bar: [K.ja_pct, 90] },
+    { l: 'Memiliki jabatan akademik', v: K.ja_pct, f: pf, s: `${K.tanpa_jabatan} belum memiliki jabatan · syarat ≥ 90%`, p: 'jabatan', t: K.ja_pct >= 90 ? 'ok' : 'bad', bar: [K.ja_pct, 90] },
     { l: 'Memenuhi BKD', v: K.bkd_pct, f: pf, s: `Semester ${K.bkd_sem}`, p: 'bkd', t: 'ok', bar: [K.bkd_pct, 100] },
     { l: 'Tenaga kependidikan', v: K.tendik, f: nf, s: `S1 ${pf(K.tendik_s1_pct)} · S2+ ${pf(K.tendik_s2_pct)}`, p: 'tendik', t: 'mute' },
   ];
@@ -339,9 +380,9 @@
     num._f = k.f;
     return el('button', { type: 'button', class: 'kpi', onclick: () => { location.hash = k.p; }, 'aria-label': `${k.l} ${k.f(k.v)}, buka halaman terkait` },
       el('span', { class: 'kpi-top' }, el('span', { class: 'kpi-label' }, k.l), el('i', { class: `dot ${k.t}` })),
-      num, SPARK[k.l] ? el('div', { class: 'spark' }, el('canvas', { id: `sp-${k.p}-${k.l.length}` })) : (k.bar ? bar(k.bar[0], 100, [[k.bar[1], '']], k.t === 'ok' ? '' : 'warn') : null), el('span', { class: 'kpi-sub' }, k.s));
+      num, SPARK[k.l] ? el('div', { class: 'spark' }, el('canvas', { id: `sp-${k.p.replace('/', '-')}-${k.l.length}` })) : (k.bar ? bar(k.bar[0], 100, [[k.bar[1], '']], k.t === 'ok' ? '' : 'warn') : null), el('span', { class: 'kpi-sub' }, k.s));
   }));
-  kpis.filter((k) => SPARK[k.l]).forEach((k) => chart(`sp-${k.p}-${k.l.length}`, () => {
+  kpis.filter((k) => SPARK[k.l]).forEach((k) => chart(`sp-${k.p.replace('/', '-')}-${k.l.length}`, () => {
     const d = SPARK[k.l];
     const c = k.t === 'bad' ? css('--bad') : k.t === 'warn' ? css('--warn') : css('--c1');
     return {
@@ -377,7 +418,7 @@
     gblkKurang > 0
       ? ['warn', `Guru Besar ditambah Lektor Kepala kurang ${gblkKurang} orang untuk mencapai 30%.`]
       : ['warn', `Guru Besar ditambah Lektor Kepala ${pf(K.gblk_pct)}, hanya ${K.gb + K.lk - Math.ceil(0.3 * K.dosen)} orang di atas batas 30%.`],
-    [K.ja_pct >= 90 ? 'ok' : 'bad', `${K.tanpa_jabatan} dosen tetap belum berjabatan akademik; proporsi berjabatan ${pf(K.ja_pct)}, syarat minimal 90%.`],
+    [K.ja_pct >= 90 ? 'ok' : 'bad', `${K.tanpa_jabatan} dosen tetap belum memiliki jabatan akademik; proporsi yang memiliki jabatan ${pf(K.ja_pct)}, syarat minimal 90%.`],
   ].map(([t, x]) => el('li', {}, el('i', { class: `dot ${t}` }), el('span', {}, x))));
 
   /* =================== 2. Renstra =================== */
@@ -393,29 +434,15 @@
   chart('ch-kebutuhan', () => ({
     type: 'line',
     data: { labels: D.kebutuhan.map((r) => r.tahun), datasets: [
-      { label: 'Doktor', data: D.kebutuhan.map((r) => r.s3), borderColor: css('--c1'), backgroundColor: grad(css('--c1'), .22, 0), fill: true, tension: .3 },
+      { label: 'Doktor', data: D.kebutuhan.map((r) => r.s3), borderColor: css('--c1'), pointBackgroundColor: css('--c1'), backgroundColor: grad(css('--c1'), .14, 0), fill: true, tension: .3 },
       { label: 'Guru Besar', data: D.kebutuhan.map((r) => r.gb), borderColor: css('--c-accent'), backgroundColor: css('--c-accent'), tension: .3 },
-      { label: 'Lektor Kepala', data: D.kebutuhan.map((r) => r.lk), borderColor: css('--c3'), backgroundColor: css('--c3'), tension: .3 },
+      { label: 'Lektor Kepala', data: D.kebutuhan.map((r) => r.lk), borderColor: css('--s3'), backgroundColor: css('--s3'), tension: .3 },
     ] },
-    options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: +${c.raw} orang` } } }, scales: { x: { grid: { display: false } } } },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: +${c.raw} orang` } } }, scales: { x: { offset: true, grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: 'Orang' } } } },
   }));
   table('tbl-kebutuhan', [
     { label: 'Tahun', key: 'tahun' }, { label: 'Doktor', align: 'r', render: (r) => `+${r.s3}` }, { label: 'Guru Besar', align: 'r', render: (r) => `+${r.gb}` }, { label: 'Lektor Kepala', align: 'r', render: (r) => `+${r.lk}` },
   ], D.kebutuhan);
-  let pensMode = 'dosen';
-  seg('seg-pensiun', [['dosen', 'Dosen'], ['tendik', 'Tendik']], (v) => { pensMode = v; render('ch-pensiun'); });
-  chart('ch-pensiun', () => {
-    const P = D.pensiun;
-    const ds = pensMode === 'dosen'
-      ? [['Dosen tetap', 'dosen', '--c1'], ['Bergelar S3', 'dosen_s3', '--c3'], ['Guru Besar', 'guru_besar', '--c-accent'], ['Lektor Kepala', 'lektor_kepala', '--c2']]
-      : [['Tendik tetap', 'tendik_tetap', '--c-accent']];
-    return {
-      type: 'bar',
-      data: { labels: P.map((r) => r.label), datasets: ds.map(([l, k, c]) => ({ label: l, data: P.map((r) => r[k]), backgroundColor: barGrad(css(c)), borderRadius: 6, maxBarThickness: 46 })) },
-      options: { layout: { padding: { top: 18 } }, plugins: { valueLabels: { enabled: true }, legend: { position: 'bottom' }, tooltip: { mode: 'index', intersect: false } }, scales: { x: { grid: { display: false } } } },
-    };
-  });
-
   /* =================== 3. Tren =================== */
   const TJ = D.tren.jabatan;
   const TF = { gb: 'guru_besar', lk: 'lektor_kepala', l: 'lektor', aa: 'asisten_ahli', tanpa: 'belum_berjabatan' };
@@ -427,27 +454,25 @@
     return {
       data: { labels: TJ.map((r) => r.periode), datasets: [
         ...JAB.map(([k, n, c]) => ({ type: 'bar', label: n, data: TJ.map((r) => (persen ? +pc(r[TF[k]], tjN(r)).toFixed(1) : r[TF[k]])), backgroundColor: css(c), stack: 'j', order: 2, borderRadius: 2 })),
-        { type: 'line', label: 'Berjabatan akademik', data: TJ.map((r) => +pc(tjN(r) - r.belum_berjabatan, tjN(r)).toFixed(1)), yAxisID: persen ? 'y' : 'y2', borderColor: css('--c-accent'), backgroundColor: css('--c-accent'), tension: .3, order: 1, pointRadius: 4 },
       ] },
       options: {
         interaction: { mode: 'index', intersect: false },
         plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: {
           label: (c) => (c.dataset.type === 'line' ? `${c.dataset.label}: ${pf(c.raw)}` : `${c.dataset.label}: ${persen ? pf(c.raw) : nf(c.raw)}`),
-          footer: (it) => `Sumber: ${TJ[it[0].dataIndex].sumber}`,
+          footer: (it) => { const r = TJ[it[0].dataIndex]; return [`Memiliki jabatan akademik: ${pf(pc(tjN(r) - r.belum_berjabatan, tjN(r)))}`, `Sumber: ${r.sumber}`]; },
         } } },
         scales: {
           x: { stacked: true, grid: { display: false } },
           y: persen ? { ...pctAxis(), stacked: true } : { stacked: true, title: { display: true, text: 'Jumlah dosen' }, grid: { color: css('--line') } },
-          ...(persen ? {} : { y2: { position: 'right', min: 0, max: 100, ticks: { callback: (v) => `${v}%` }, grid: { display: false } } }),
         },
       },
     };
   });
   const first = TJ[0]; const dukRow = TJ.filter((r) => r.sumber.startsWith('DUK')).pop() || TJ[TJ.length - 1];
   const dRows = [...JAB.map(([k, n]) => [n, first[TF[k]], dukRow[TF[k]], false]),
-    ['Berjabatan akademik', pc(tjN(first) - first.belum_berjabatan, tjN(first)), pc(tjN(dukRow) - dukRow.belum_berjabatan, tjN(dukRow)), true]];
+    ['Memiliki jabatan akademik', pc(tjN(first) - first.belum_berjabatan, tjN(first)), pc(tjN(dukRow) - dukRow.belum_berjabatan, tjN(dukRow)), true]];
   $('deltas').replaceChildren(...dRows.map(([n, a, b, isPct]) => {
-    const d = b - a; const good = n === 'Belum berjabatan' ? d <= 0 : d >= 0;
+    const d = b - a; const good = n === 'Belum memiliki jabatan' ? d <= 0 : d >= 0;
     return el('div', { class: 'delta' }, el('span', {}, n), el('b', {}, isPct ? pf(b) : nf(b)),
       el('span', { class: `chg ${good ? 'up' : 'down'}` }, `${d > 0 ? '+' : ''}${isPct ? `${d.toFixed(1).replace('.', ',')} poin` : nf(d)}`));
   }), el('p', { class: 'note' }, `Perbandingan ${first.periode} dengan ${dukRow.periode}.`));
@@ -493,7 +518,7 @@
     chart('ch-fak-detail', () => ({
       type: 'doughnut',
       data: { labels: JAB.map(([, n]) => n), datasets: [{ data: JAB.map(([k]) => r[k]), backgroundColor: JAB.map(([, , c]) => css(c)), borderColor: css('--panel'), borderWidth: 2 }] },
-      options: { cutout: '64%', plugins: { legend: { position: 'right' }, centerText: { text: nf(r.dosen), sub: 'dosen', size: 18 }, tooltip: { callbacks: { label: (c) => `${c.label}: ${c.raw} (${pf(pc(c.raw, r.dosen))})` } } } },
+      options: { cutout: '64%', plugins: { legend: { position: 'bottom' }, centerText: { text: nf(r.dosen), sub: 'dosen', size: 18 }, tooltip: { callbacks: { label: (c) => `${c.label}: ${c.raw} (${pf(pc(c.raw, r.dosen))})` } } } },
     }));
     drawFakTable();
     if (charts['ch-fakultas']) render('ch-fakultas');
@@ -505,10 +530,10 @@
     { label: 'GB + LK', key: 'gblk_pct', render: (r) => el('div', { class: 'barcell' }, pf(r.gblk_pct), bar(r.gblk_pct, 100, [[30, '']], r.gblk_pct >= 30 ? '' : 'warn')) },
     { label: 'Guru Besar', key: 'gb', align: 'r' },
     { label: 'Lektor Kepala', key: 'lk', align: 'r' },
-    { label: 'Belum berjabatan', key: 'tanpa', align: 'r' },
+    { label: 'Belum memiliki jabatan', key: 'tanpa', align: 'r' },
     { label: 'Tugas belajar', key: 'tb', align: 'r' },
     { label: 'Pensiun ≤ 2029', key: 'pensiun', align: 'r' },
-  ], FS, { sortKey: 'dosen', onRow: (r) => { selFak = r.kode; drawFak(); }, selected: (r) => r.kode === selFak,
+  ], FS, { sortKey: 'dosen', onRow: (r) => { selFak = r.kode; drawFak(); location.hash = 'fakultas/perbandingan'; }, selected: (r) => r.kode === selFak,
     total: ['UNJ', nf(K.dosen), pf(K.doktor_pct), pf(K.gblk_pct), String(K.gb), String(K.lk), String(K.tanpa_jabatan), String(FS.reduce((a, r) => a + r.tb, 0)), String(FS.reduce((a, r) => a + r.pensiun, 0))] });
   chart('ch-fakultas', () => ({
     type: 'bar',
@@ -520,7 +545,7 @@
       onClick: (_e, els) => { if (els.length) { selFak = FS[els[0].index].kode; drawFak(); } },
       onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
       plugins: { legend: { position: 'bottom' }, tooltip: { mode: 'index', intersect: false, callbacks: { title: (it) => FS[it[0].dataIndex].nama, label: (c) => `${c.dataset.label}: ${pf(c.raw)}` } },
-        refLines: { lines: [{ axis: 'y', value: 50, label: 'Doktor unggul 50%', color: css('--c1') }, { axis: 'y', value: 30, label: 'GB + LK unggul 30%', color: css('--c-accent') }] } },
+        refLines: { lines: [{ axis: 'y', value: 50, label: 'Doktor unggul 50%', side: 'left', color: css('--c1') }, { axis: 'y', value: 30, label: 'GB + LK unggul 30%', side: 'left', color: css('--c-accent') }] } },
       scales: { x: { grid: { display: false } }, y: pctAxis(0, 100) },
     },
   }));
@@ -531,7 +556,7 @@
   const HM = [
     { k: 'doktor_pct', l: 'Doktor', f: pf, good: 1, lo: 20, hi: 55, ref: 'unggul ≥ 50%' },
     { k: 'gblk_pct', l: 'GB + LK', f: pf, good: 1, lo: 15, hi: 50, ref: 'unggul ≥ 30%' },
-    { k: 'ja_pct', l: 'Berjabatan', f: pf, good: 1, lo: 70, hi: 100, ref: 'syarat ≥ 90%' },
+    { k: 'ja_pct', l: 'Memiliki jabatan', f: pf, good: 1, lo: 70, hi: 100, ref: 'syarat ≥ 90%' },
     { k: 'bkd_pct', l: 'Memenuhi BKD', f: pf, good: 1, lo: 94, hi: 100, ref: bkdLast },
     { k: 'pens_pct', l: 'Pensiun ≤ 2029', f: pf, good: -1, lo: 0, hi: 10, ref: 'porsi dosen' },
     { k: 'tb', l: 'Tugas belajar', f: nf, good: 1, lo: 0, hi: 6, ref: 'orang' },
@@ -540,7 +565,7 @@
   const heat = $('heatmap');
   heat.replaceChildren(
     el('div', { class: 'hm-row hm-head' }, el('span', {}, 'Fakultas'), ...HM.map((m) => el('span', {}, m.l, el('small', {}, m.ref)))),
-    ...HR.map((r) => el('div', { class: 'hm-row', onclick: () => { selFak = r.kode; drawFak(); $('fak-detail').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } },
+    ...HR.map((r) => el('div', { class: 'hm-row', onclick: () => { selFak = r.kode; drawFak(); location.hash = 'fakultas/perbandingan'; } },
       el('span', { class: 'hm-name' }, el('b', {}, r.kode), el('small', {}, r.nama.replace('Fakultas ', ''))),
       ...HM.map((m) => {
         if (r[m.k] == null) return el('span', { class: 'hm-cell', style: '--a:0%;--hc:var(--c1)', title: `${r.kode} · ${m.l}: tidak dihitung terpisah` }, '–');
@@ -559,7 +584,7 @@
     const V = pembagi === 'np' ? D.jabatan.tanpa_pppk : D.jabatan.semua;
     $('gblk').replaceChildren(
       el('div', { class: 'mini' }, el('b', {}, pf(pc(V.gb + V.lk, jt(V)), 2)), el('span', {}, `GB + LK · ${nf(V.gb + V.lk)} dari ${nf(jt(V))} · unggul ≥ 30%`)),
-      el('div', { class: 'mini' }, el('b', {}, pf(pc(jt(V) - V.tanpa, jt(V)))), el('span', {}, `berjabatan akademik · syarat ≥ 90%`)),
+      el('div', { class: 'mini' }, el('b', {}, pf(pc(jt(V) - V.tanpa, jt(V)))), el('span', {}, `memiliki jabatan akademik · syarat ≥ 90%`)),
     );
     table('tbl-jab-fak', [
       { label: 'Fakultas', key: 'kode', render: (r) => el('b', {}, r.kode) },
@@ -601,10 +626,10 @@
     const rs = [...DK].sort((a, b) => b.pct - a.pct);
     return {
       type: 'bar',
-      data: { labels: rs.map((r) => r.prodi), datasets: [{ label: 'Porsi Guru Besar', data: rs.map((r) => +r.pct.toFixed(1)), backgroundColor: barGrads(rs.map((r) => (r.pct >= 50 ? css('--c1') : css('--warn')))), borderRadius: 6 }] },
-      options: { indexAxis: 'y', layout: { padding: { right: 48 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true, format: (v) => pf(v) }, tooltip: { callbacks: { label: (c) => `${pf(c.raw)} · ${rs[c.dataIndex].guru_besar} GB dari ${rs[c.dataIndex].dosen_tetap} dosen` } },
+      data: { labels: rs.map((r) => wrap(r.prodi, 28)), datasets: [{ label: 'Porsi Guru Besar', data: rs.map((r) => +r.pct.toFixed(1)), backgroundColor: barGrads(rs.map((r) => (r.pct >= 50 ? css('--c1') : css('--warn')))), borderRadius: 6 }] },
+      options: { indexAxis: 'y', layout: { padding: { right: 48, top: 18 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true, format: (v) => pf(v) }, tooltip: { callbacks: { label: (c) => `${pf(c.raw)} · ${rs[c.dataIndex].guru_besar} GB dari ${rs[c.dataIndex].dosen_tetap} dosen` } },
         refLines: { lines: [{ axis: 'x', value: 50, label: '50%', color: css('--ink') }] } },
-        scales: { x: pctAxis(), y: { grid: { display: false } } } },
+        scales: { x: pctAxis(), y: { grid: { display: false }, ticks: { autoSkip: false } } } },
     };
   });
 
@@ -631,15 +656,15 @@
     options: { onClick: (_e, els) => { if (els.length) { sel.value = R[els[0].index].semester; drawSem(); } },
       onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
       plugins: { legend: { display: false }, valueLabels: { enabled: true, format: (v) => pf(v) }, tooltip: { callbacks: { label: (c) => `Memenuhi ${pf(c.raw)} (${nf(R[c.dataIndex].memenuhi)} dari ${nf(R[c.dataIndex].dosen)})` } } },
-      layout: { padding: { top: 18 } }, scales: { x: { grid: { display: false } }, y: pctAxis(85, 100) } },
+      layout: { padding: { top: 22 } }, scales: { x: { offset: true, grid: { display: false } }, y: pctAxis(84, 100) } },
   });
   builders['ch-bkd-fak'] = () => {
     const rs = D.bkd.fakultas.filter((x) => x.semester === sel.value && x.fakultas !== 'Tidak terpetakan').map((x) => ({ ...x, p: pc(x.memenuhi, x.dosen) })).sort((a, b) => b.p - a.p);
     return {
-      type: 'bar',
-      data: { labels: rs.map((x) => x.fakultas), datasets: [{ label: 'Memenuhi', data: rs.map((x) => +x.p.toFixed(1)), backgroundColor: barGrads(rs.map((x) => (x.p >= 97 ? css('--c1') : css('--warn')))), borderRadius: 6 }] },
-      options: { indexAxis: 'y', layout: { padding: { right: 46 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true, format: (v) => pf(v) }, tooltip: { callbacks: { label: (c) => `${pf(c.raw)} · ${rs[c.dataIndex].tidak_memenuhi} tidak memenuhi dari ${rs[c.dataIndex].dosen}` } } },
-        scales: { x: pctAxis(80, 100), y: { grid: { display: false } } } },
+      type: 'line',
+      data: { labels: rs.map((x) => x.fakultas), datasets: [{ label: 'Memenuhi', data: rs.map((x) => +x.p.toFixed(1)), showLine: false, pointRadius: 8, pointHoverRadius: 10, pointBackgroundColor: rs.map((x) => (x.p >= 97 ? css('--s1') : css('--warn'))), pointBorderColor: css('--panel'), pointBorderWidth: 2 }] },
+      options: { indexAxis: 'y', layout: { padding: { right: 56 } }, plugins: { legend: { display: false }, ptLabels: { labels: rs.map((x) => pf(x.p)) }, tooltip: { callbacks: { label: (c) => `${pf(c.raw)} · ${rs[c.dataIndex].tidak_memenuhi} tidak memenuhi dari ${rs[c.dataIndex].dosen}` } } },
+        clip: false, scales: { x: pctAxis(80, 100), y: { offset: true, grid: { color: css('--line') } } } },
     };
   };
   builders['ch-bkd-komp'] = () => {
@@ -665,19 +690,26 @@
     ['Berkualifikasi S1', pf(K.tendik_s1_pct), 'target Renstra 2026: 49%', K.tendik_s1_pct >= 49 ? 'ok' : 'warn'],
     ['Berkualifikasi S2 ke atas', pf(K.tendik_s2_pct), 'target Renstra 2026: 8%', K.tendik_s2_pct >= 8 ? 'ok' : 'warn'],
     ['Jabatan fungsional tertentu', pf(pc(K.tendik_jft, tn)), `${K.tendik_jft} orang`, 'mute'],
-  ].map(([l, v, s, t]) => el('button', { type: 'button', class: 'kpi', onclick: () => { location.hash = 'tren'; } },
+  ].map(([l, v, s, t]) => el('button', { type: 'button', class: 'kpi', onclick: () => { location.hash = 'tendik/perubahan'; } },
     el('span', { class: 'kpi-top' }, el('span', { class: 'kpi-label' }, l), el('i', { class: `dot ${t}` })), el('span', { class: 'kpi-num' }, v), el('span', { class: 'kpi-sub' }, s))));
   const donut = (id, kel) => chart(id, () => {
     const rs = tg(kel);
-    const pal = ['--c1', '--c2', '--c3', '--c-accent', '--c4', '--c5', '--muted'];
+    const pal = ['--s2', '--c3', '--s3'];
     return {
       type: 'doughnut',
       data: { labels: rs.map((r) => r.kategori), datasets: [{ data: rs.map((r) => r.jumlah), backgroundColor: rs.map((_, i) => css(pal[i % pal.length])), borderColor: css('--panel'), borderWidth: 2 }] },
       options: { cutout: '64%', plugins: { legend: { position: 'bottom' }, centerText: { text: nf(tn), sub: 'tendik' }, tooltip: { callbacks: { label: (c) => `${c.label}: ${nf(c.raw)} (${pf(pc(c.raw, tn))})` } } } },
     };
   });
-  donut('ch-t-pend', 'Pendidikan');
-  donut('ch-t-status', 'Status');
+  const hbar = (id, kel) => chart(id, () => {
+    const rs = [...tg(kel)].sort((a, b) => b.jumlah - a.jumlah);
+    return {
+      type: 'bar', data: { labels: rs.map((r) => wrap(r.kategori, 13)), datasets: [{ label: 'Tendik', data: rs.map((r) => r.jumlah), backgroundColor: css('--c2'), borderRadius: 4, maxBarThickness: 22 }] },
+      options: { indexAxis: 'y', layout: { padding: { right: 84 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true, format: (v) => `${nf(v)} (${pf(pc(v, tn))})` }, tooltip: { callbacks: { label: (c) => `${nf(c.raw)} tendik (${pf(pc(c.raw, tn))})` } } }, scales: { x: { display: false }, y: { grid: { display: false }, ticks: { autoSkip: false } } } },
+    };
+  });
+  hbar('ch-t-pend', 'Pendidikan');
+  hbar('ch-t-status', 'Status');
   donut('ch-t-jab', 'Jabatan');
 
   /* =================== 10. Kecukupan dosen prodi =================== */
@@ -717,7 +749,7 @@
       { label: 'Program studi', key: 'prodi', render: (r) => el('b', {}, r.prodi) },
       { label: 'Jenjang', key: 'jenjang' }, { label: 'Fakultas', key: 'fakultas' },
       { label: 'Dosen tetap', key: 'dosen', align: 'r' }, { label: 'Guru Besar', key: 'gb', align: 'r' }, { label: 'Lektor Kepala', key: 'lk', align: 'r' },
-      { label: 'Berjabatan', key: 'ja_pct', align: 'r', render: (r) => pf(r.ja_pct) },
+      { label: 'Memiliki jabatan', key: 'ja_pct', align: 'r', render: (r) => pf(r.ja_pct) },
       { label: 'Status', key: 'status', sort: (r) => r.dosen, render: (r) => el('span', { class: `pill ${r.status === 'Memenuhi' ? 'ok' : r.status === 'Rentan' ? 'warn' : 'bad'}` }, r.status) },
     ], rs, { sortKey: 'dosen', sortDir: 1 });
   };
@@ -733,7 +765,7 @@
     ['Dosen pensiun Des 2026–2029', nf(pensDosen), `${D.pensiun.reduce((a, r) => a + r.guru_besar, 0)} di antaranya Guru Besar`, 'warn'],
     ['Tendik tetap pensiun', nf(pensTendik), 'Des 2026 sampai 2029', 'warn'],
     ['Calon Guru Besar', nf(P0.lk_s3), 'Lektor Kepala bergelar doktor', 'ok'],
-    ['Dosen non-doktor usia ≤ 49', nf(P0.s2_muda), 'sasaran program studi lanjut S3', 'mute'],
+    ['Dosen belum doktor di bawah 50 tahun', nf(D.analisis.calon[0].calon), 'sasaran program studi lanjut S3', 'mute'],
   ].map(([l, v, sub, t]) => el('div', { class: 'kpi static' }, el('span', { class: 'kpi-top' }, el('span', { class: 'kpi-label' }, l), el('i', { class: `dot ${t}` })), el('span', { class: 'kpi-num' }, v), el('span', { class: 'kpi-sub' }, sub))));
   const pmax = Math.max(P0.gb, P0.lk, P0.l, P0.aa, P0.tp);
   const prow = (nama, n, cand, candLbl, color) => el('div', { class: 'pipe-row' },
@@ -745,13 +777,13 @@
     prow('Lektor Kepala', P0.lk, P0.lk_s3, 'bergelar doktor, calon GB', '--c2'),
     prow('Lektor', P0.l, P0.l_s3, 'bergelar doktor, calon LK', '--c3'),
     prow('Asisten Ahli', P0.aa, null, '', '--c4'),
-    prow('Belum berjabatan', P0.tp, null, '', '--c5'),
+    prow('Belum memiliki jabatan', P0.tp, null, '', '--c5'),
     el('div', { class: 'pipe-legend' }, el('span', {}, el('i', { style: 'background:var(--c2)' }), 'Jumlah pada jenjang'), el('span', {}, el('i', { style: 'background:var(--c-accent)' }), 'Calon kenaikan')),
   );
   chart('ch-pensiun-fak', () => {
     const rs = [...FS].sort((a, b) => b.pensiun - a.pensiun);
     return { type: 'bar', data: { labels: rs.map((r) => r.kode), datasets: [{ label: 'Pensiun', data: rs.map((r) => r.pensiun), backgroundColor: barGrad(css('--c-accent')), borderRadius: 6 }] },
-      options: { indexAxis: 'y', layout: { padding: { right: 28 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true }, tooltip: { callbacks: { title: (it) => rs[it[0].dataIndex].nama, label: (c) => `${c.raw} dosen pensiun (${pf(pc(c.raw, rs[c.dataIndex].dosen))} dari dosen fakultas)` } } },
+      options: { indexAxis: 'y', layout: { padding: { right: 28 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true, zero: true }, tooltip: { callbacks: { title: (it) => rs[it[0].dataIndex].nama, label: (c) => `${c.raw} dosen pensiun (${pf(pc(c.raw, rs[c.dataIndex].dosen))} dari dosen fakultas)` } } },
         scales: { x: { ticks: { precision: 0 } }, y: { grid: { display: false } } } } };
   });
   const AGE = ['--c4', '--c3', '--c2', '--c1', '--c-accent']; /* makin tua makin pekat; emas = mendekati atau mencapai usia pensiun */
@@ -766,8 +798,8 @@
     options: { cutout: '64%', plugins: { legend: { position: 'right' }, centerText: { text: nf(K.dosen), sub: 'dosen tetap' }, tooltip: { callbacks: { label: (c) => `${c.label}: ${nf(c.raw)} (${pf(pc(c.raw, K.dosen))})` } } } },
   }));
   chart('ch-jft-jenis', () => ({
-    type: 'bar', data: { labels: G.t_jft_jenis.map((r) => r.jenis), datasets: [{ label: 'Tendik', data: G.t_jft_jenis.map((r) => r.jumlah), backgroundColor: barGrad(css('--c2')), borderRadius: 6 }] },
-    options: { indexAxis: 'y', layout: { padding: { right: 28 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true } }, scales: { x: { ticks: { precision: 0 } }, y: { grid: { display: false } } } },
+    type: 'bar', data: { labels: G.t_jft_jenis.map((r) => wrap(r.jenis, 24)), datasets: [{ label: 'Tendik', data: G.t_jft_jenis.map((r) => r.jumlah), backgroundColor: barGrad(css('--c2')), borderRadius: 6 }] },
+    options: { indexAxis: 'y', layout: { padding: { right: 28 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true } }, scales: { x: { ticks: { precision: 0 } }, y: { grid: { display: false }, ticks: { autoSkip: false } } } },
   }));
 
   /* =================== 12. Rencana pengembangan =================== */
@@ -802,11 +834,6 @@
     { label: 'Saat ini', align: 'r', render: (r) => (capOf[r.kunci] != null ? pf(capOf[r.kunci]) : '–') },
     { label: '2026', align: 'r', render: (r) => tv(r, '2026') }, { label: '2029', align: 'r', render: (r) => tv(r, '2029') },
   ], [...RT, { kunci: 'rasio', indikator: 'Rasio dosen : mahasiswa', target: D.rencana.rasio }]);
-  const progCards = (id, rows) => $(id).replaceChildren(...rows.map((r) => el('article', { class: 'prog-card' },
-    el('span', { class: 'code' }, r.kode), el('h3', {}, r.program), el('span', { class: 'lbl' }, 'Sasaran'), el('p', { class: 'target' }, r.sasaran), el('span', { class: 'lbl' }, 'Kegiatan utama'), el('p', { class: 'act' }, r.kegiatan))));
-  progCards('prog-dosen', D.rencana.dosen);
-  progCards('prog-tendik', D.rencana.tendik);
-
   /* =================== 13. Tata kelola =================== */
   const TK = D.tatakelola;
   $('akun-kpis').replaceChildren(...TK.akuntabilitas.map((r) => el('div', { class: 'kpi static' }, el('span', { class: 'kpi-top' }, el('span', { class: 'kpi-label' }, r.label), el('i', { class: 'dot ok' })), el('span', { class: 'kpi-num' }, r.nilai), el('span', { class: 'kpi-sub' }, 'Renstra UNJ 2025–2029'))));
@@ -829,6 +856,338 @@
 
   /* =================== 9. Sumber =================== */
   $('sources').replaceChildren(...D.meta.sumber.map((s) => el('li', {}, s)));
+
+  /* =================== 14. Analisis =================== */
+  const A = D.analisis;
+  const AF = A.fakultas;
+  const N = K.dosen;
+  const txt = (id, ...kids) => $(id).replaceChildren(...kids);
+  const B = (t) => el('b', {}, t);
+  const sum = (a, f) => a.reduce((x, r) => x + f(r), 0);
+  const noGrid = { grid: { display: false } };
+  const pIdx = { mode: 'index', intersect: false };
+
+  /* ----- Gender ----- */
+  const JN = Object.fromEntries(JAB.map(([k, n]) => [k, n]));
+  const JK = A.jk.filter((r) => r.jab !== 'tanpa');
+  const jkP = sum(A.jk, (r) => r.p);
+  txt('f-jk', 'Perempuan ', B(pf(pc(jkP, N))), ' dari dosen tetap, tetapi ', B(pf(pc(A.jk[0].p, A.jk[0].p + A.jk[0].l))), ' dari Guru Besar.');
+  chart('ch-jk', () => ({
+    type: 'bar',
+    data: { labels: JK.map((r) => JN[r.jab]), datasets: [['Perempuan', 'p', '--s1'], ['Laki-laki', 'l', '--s3']].map(([l, k, c]) => ({ label: l, data: JK.map((r) => +pc(r[k], r.p + r.l).toFixed(1)), backgroundColor: css(c), stack: 's', borderColor: css('--panel'), borderWidth: { right: 2 }, maxBarThickness: 30 })) },
+    options: { indexAxis: 'y', plugins: { legend: { position: 'bottom' }, refLines: { lines: [{ axis: 'x', value: 50, color: css('--ink') }] }, tooltip: { ...pIdx, callbacks: { label: (c) => `${c.dataset.label}: ${pf(c.raw)} (${nf(JK[c.dataIndex][c.datasetIndex ? 'l' : 'p'])} orang)` } } }, scales: { x: { ...pctAxis(), stacked: true }, y: { stacked: true, ...noGrid } } },
+  }));
+
+  /* ----- BKD: sebab per semester ----- */
+  const SB = D.bkd.sebab; const sbSem = D.bkd.ringkas.map((r) => r.semester);
+  const SBK = [
+    ['Beban kerja kurang dari batas SKS', (x) => /kurang dari/.test(x), '--s1'],
+    ['Kewajiban khusus tidak terpenuhi', (x) => /kewajiban/.test(x), '--s3'],
+    ['Sebab lain', (x) => /Sebab lain/.test(x), '--s2'],
+  ];
+  const sbN = (f, s) => sum(SB.filter((r) => r.semester === s && f(r.sebab)), (r) => r.jumlah);
+  const sbTot = sum(SB, (r) => r.jumlah); const sbKur = sum(sbSem, (s) => sbN(SBK[0][1], s));
+  txt('f-sebab', B(`${sbKur} dari ${sbTot} kasus`), ' dalam enam semester terjadi karena beban kerja di bawah batas SKS. Penyebabnya lebih banyak pada pembagian tugas daripada mutu kerja.');
+  chart('ch-sebab', () => ({
+    type: 'bar',
+    data: { labels: sbSem.map((s) => s.replace('/20', '/')), datasets: SBK.map(([l, f, c]) => ({ label: l, data: sbSem.map((s) => sbN(f, s)), backgroundColor: css(c), stack: 's', borderColor: css('--panel'), borderWidth: { top: 2 } })) },
+    options: { plugins: { legend: { position: 'bottom' }, tooltip: pIdx }, scales: { x: { stacked: true, ...noGrid }, y: { stacked: true, ticks: { precision: 0 }, title: { display: true, text: 'Dosen' } } } },
+  }));
+
+  /* ----- Diagnostik: kesenjangan ----- */
+  const gapChart = (id, key, fid, what) => {
+    const rs = [...AF].sort((a, b) => a[key] - b[key]);
+    const neg = rs.filter((r) => r[key] < 0); const tot = -sum(neg, (r) => r[key]); const two = neg.slice(0, 2);
+    txt(fid, B(`${two.map((r) => r.kode).join(' dan ')}`), ` menyumbang ${nf(-sum(two, (r) => r[key]))} dari ${nf(tot)} ${what} yang kurang di ${neg.length} fakultas.`);
+    chart(id, () => ({
+      type: 'bar',
+      data: { labels: rs.map((r) => r.kode), datasets: [{ label: 'Selisih', data: rs.map((r) => r[key]), backgroundColor: rs.map((r) => (r[key] < 0 ? css('--s4') : css('--s1'))), borderRadius: 4, maxBarThickness: 26 }] },
+      options: { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { title: (it) => FS.find((f) => f.kode === it[0].label).nama, label: (c) => (c.raw < 0 ? `Kurang ${-c.raw} orang` : `Lebih ${c.raw} orang`) } } },
+        scales: { x: { grace: '14%', grid: { color: (c) => (c.tick && c.tick.value === 0 ? css('--muted') : css('--line')) }, title: { display: true, text: 'Orang terhadap syarat unggul' } }, y: noGrid } },
+      plugins: [{ id: 'gl', afterDatasetsDraw(ch) { const { ctx } = ch; ctx.save(); ctx.font = `600 11px ${css('--font')}`; ctx.fillStyle = css('--ink'); ctx.textBaseline = 'middle'; ch.getDatasetMeta(0).data.forEach((e, i) => { const v = rs[i][key]; ctx.textAlign = v < 0 ? 'right' : 'left'; ctx.fillText(v > 0 ? `+${v}` : String(v).replace('-', '−'), e.x + (v < 0 ? -6 : 6), e.y); }); ctx.restore(); } }],
+    }));
+  };
+  gapChart('ch-gap-s3', 'gap_s3', 'f-gap-s3', 'doktor');
+  gapChart('ch-gap-gblk', 'gap_gblk', 'f-gap-gblk', 'Guru Besar dan Lektor Kepala');
+
+  /* ----- Diagnostik: akar masalah ----- */
+  const U = A.usia; const mud = U.slice(0, 2); const tua = U.slice(2);
+  const pM = pc(sum(mud, (r) => r.doktor), sum(mud, (r) => r.dosen)); const pT = pc(sum(tua, (r) => r.doktor), sum(tua, (r) => r.dosen));
+  txt('f-s3-usia', 'Hanya ', B(pf(pM)), ` dosen di bawah 45 tahun bergelar doktor, dibanding ${pf(pT)} pada usia 45 ke atas. Kelompok muda ini ${pf(pc(sum(mud, (r) => r.dosen), N))} dari seluruh dosen.`);
+  chart('ch-s3-usia', () => ({
+    type: 'bar',
+    data: { labels: U.map((r) => r.kelompok), datasets: [{ label: 'Doktor', data: U.map((r) => r.doktor), backgroundColor: css('--c1'), stack: 's' }, { label: 'Belum doktor', data: U.map((r) => r.dosen - r.doktor), backgroundColor: css('--c4'), stack: 's', borderRadius: 4 }] },
+    options: { plugins: { legend: { position: 'bottom' }, tooltip: { ...pIdx, callbacks: { footer: (it) => `Porsi doktor: ${pf(pc(U[it[0].dataIndex].doktor, U[it[0].dataIndex].dosen))}` } } }, scales: { x: { stacked: true, ...noGrid, title: { display: true, text: 'Usia (tahun)' } }, y: { stacked: true, title: { display: true, text: 'Dosen' } } } },
+  }));
+  const MF = AF.filter((r) => r.kode !== 'SPs').map((r) => ({ ...r, dp: +pc(r.doktor, r.dosen).toFixed(1) }));
+  const mSort = [...MF].sort((a, b) => b.muda - a.muda);
+  txt('f-muda', 'Fakultas dengan dosen muda terbanyak, ', B(mSort[0].kode), ` dan ${mSort[1].kode}, punya porsi doktor ${pf(mSort[0].dp)} dan ${pf(mSort[1].dp)}. ${mSort[mSort.length - 1].kode} yang dosen mudanya paling sedikit mencapai ${pf(mSort[mSort.length - 1].dp)}.`);
+  chart('ch-muda', () => ({
+    type: 'bubble',
+    data: { datasets: [{ label: 'Fakultas', data: MF.map((r) => ({ x: r.muda, y: r.dp, r: Math.max(6, Math.sqrt(r.dosen) * 0.95) })), backgroundColor: rgba(css('--s1'), .55), borderColor: css('--s1'), borderWidth: 1.5 }] },
+    options: { layout: { padding: { right: 30 } }, plugins: { legend: { display: false }, ptLabels: { labels: MF.map((r) => r.kode) }, tooltip: { callbacks: { label: (c) => `${MF[c.dataIndex].kode}: ${pf(c.raw.x)} di bawah 35 tahun, ${pf(c.raw.y)} doktor, ${MF[c.dataIndex].dosen} dosen` } } },
+      scales: { x: { min: 10, max: 45, ticks: { callback: (v) => `${v}%` }, title: { display: true, text: 'Dosen di bawah 35 tahun' } }, y: { min: 10, max: 60, ticks: { callback: (v) => `${v}%` }, title: { display: true, text: 'Bergelar doktor' } } } },
+  }));
+  const uMax = Math.max(...U.flatMap((r) => JAB.map(([k]) => r[k])));
+  const aaM = sum(mud, (r) => r.aa); const lU = sum(tua, (r) => r.l + r.aa);
+  txt('f-hm-usia', B(nf(aaM)), ` Asisten Ahli berusia di bawah 45 tahun menjadi basis yang besar. Di sisi lain, `, B(nf(lU)), ' dosen berusia 45 tahun ke atas masih di jenjang Asisten Ahli atau Lektor.');
+  $('hm-usia').replaceChildren(
+    el('div', { class: 'hm-row hm-head' }, el('span', {}, 'Usia (tahun)'), ...JAB.map(([, n]) => el('span', {}, n)), el('span', {}, 'Jumlah')),
+    ...U.map((r) => el('div', { class: 'hm-row' }, el('span', { class: 'hm-name' }, el('b', {}, r.kelompok)),
+      ...JAB.map(([k, n]) => el('span', { class: `hm-cell${r[k] / uMax > .55 ? ' hi' : ''}`, style: `--a:${r[k] ? Math.round(8 + (r[k] / uMax) * 80) : 0}%;--hc:var(--c1)`, title: `${n}, usia ${r.kelompok}: ${r[k]} dosen` }, nf(r[k]))), el('span', { class: 'hm-cell tot' }, nf(r.dosen)))),
+  );
+
+  /* ----- Diagnostik: kenaikan jabatan ----- */
+  const TM = A.tmt; const LJ = A.laju;
+  const gbTop = [...TM].sort((a, b) => b.gb - a.gb)[0]; const gbNow = TM[TM.length - 1];
+  txt('f-tmt', 'Guru Besar baru memuncak pada ', B(`${gbTop.tahun} (${gbTop.gb} orang)`), `, lalu turun menjadi ${gbNow.gb} orang pada ${gbNow.tahun}. Rata-rata 2024–2026: ${LJ.gb} Guru Besar dan ${LJ.lk} Lektor Kepala per tahun.`);
+  chart('ch-tmt', () => ({
+    type: 'bar',
+    data: { labels: TM.map((r) => r.tahun), datasets: [{ label: 'Guru Besar', data: TM.map((r) => r.gb), backgroundColor: css('--s2'), borderRadius: 4 }, { label: 'Lektor Kepala', data: TM.map((r) => r.lk), backgroundColor: css('--s1'), borderRadius: 4 }] },
+    options: { layout: { padding: { top: 18 } }, plugins: { legend: { position: 'bottom' }, valueLabels: { enabled: true }, tooltip: pIdx }, scales: { x: noGrid, y: { ticks: { precision: 0 } } } },
+  }));
+  const AR = A.arus; const naik = { tanpa: 0, aa: 1, l: 2, lk: 3, gb: 4 };
+  const arR = AR.pindah.filter((r) => naik[r.ke] > naik[r.dari]);
+  const arL = { tanpa: 'Belum ada', aa: 'Asisten Ahli', l: 'Lektor', lk: 'Lektor Kepala', gb: 'Guru Besar' };
+  const pertama = sum(arR.filter((r) => r.dari === 'tanpa'), (r) => r.n);
+  txt('f-arus', B(`${pertama} dosen`), ' memperoleh jabatan pertama dalam tiga bulan. Inilah penyebab proporsi dosen yang memiliki jabatan naik dari ', `${pf(K.ja_sebelum_pct)} ke ${pf(K.ja_pct)}.`);
+  chart('ch-arus', () => ({
+    type: 'bar',
+    data: { labels: arR.map((r) => [arL[r.dari], `→ ${arL[r.ke]}`]), datasets: [{ label: 'Dosen', data: arR.map((r) => r.n), backgroundColor: arR.map((r) => (r.dari === 'tanpa' ? css('--s1') : css('--c3'))), borderRadius: 4, maxBarThickness: 26 }] },
+    options: { indexAxis: 'y', layout: { padding: { right: 36 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true } }, scales: { x: { display: false }, y: noGrid } },
+  }));
+  const LM = A.lama; const lmL = sum(LM.slice(3), (r) => r.l_s3); const lmK = sum(LM.slice(3), (r) => r.lk_s3);
+  txt('f-lama', B(`${lmL} Lektor dan ${lmK} Lektor Kepala`), ' bergelar doktor sudah 6 tahun atau lebih di jenjang yang sama. Mereka tidak terhambat gelar, jadi hambatannya kemungkinan pada publikasi, angka kredit, atau pengusulan.');
+  chart('ch-lama', () => ({
+    type: 'bar',
+    data: { labels: LM.map((r) => `${r.kelompok} tahun`), datasets: [{ label: 'Lektor bergelar doktor (calon Lektor Kepala)', data: LM.map((r) => r.l_s3), backgroundColor: css('--s1'), borderRadius: 4 }, { label: 'Lektor Kepala bergelar doktor (calon Guru Besar)', data: LM.map((r) => r.lk_s3), backgroundColor: css('--s2'), borderRadius: 4 }] },
+    options: { layout: { padding: { top: 18 } }, plugins: { legend: { position: 'bottom' }, valueLabels: { enabled: true }, tooltip: pIdx }, scales: { x: noGrid, y: { ticks: { precision: 0 }, title: { display: true, text: 'Dosen' } } } },
+  }));
+
+  /* ----- Model proyeksi: dipakai prediktif dan simulasi ----- */
+  const YP = [2026, 2027, 2028, 2029];
+  const pensCum = (k) => YP.map((y) => (y === 2026 ? 0 : sum(D.pensiun.filter((r) => r.tahun <= y), (r) => r[k])));
+  const PC = { s3: pensCum('dosen_s3'), gb: pensCum('guru_besar'), lk: pensCum('lektor_kepala') };
+  const model = (s3, gb, lk) => YP.map((y, i) => ({
+    s3: K.doktor - PC.s3[i] + s3 * i, gb: K.gb - PC.gb[i] + gb * i, lk: K.lk - PC.lk[i] + (lk - gb) * i,
+  })).map((r) => ({ ...r, s3p: pc(r.s3, N), gbp: pc(r.gb, N), lkp: pc(r.lk, N), gblkp: pc(r.gb + r.lk, N) }));
+  const KB = D.kebutuhan[D.kebutuhan.length - 1];
+  const RATE = { s3: Math.ceil(KB.s3 / 3), gb: Math.ceil(KB.gb / 3), lk: Math.ceil(KB.lk / 3) };
+  const perTh = (pctNeed, sisa) => Math.max(0, Math.ceil((Math.ceil(pctNeed * N) - sisa) / 3));
+  const M0 = model(0, 0, 0); const M1 = model(LJ.s3, LJ.gb, LJ.lk); const MR = model(RATE.s3, RATE.gb, RATE.lk);
+  const jagaLK = perTh(0.3, M0[3].gb + M0[3].lk); const s3Unggul = perTh(0.5, M0[3].s3);
+  const proChart = (id, key, ref, refL, sets, min, max) => chart(id, () => ({
+    type: 'line',
+    data: { labels: ['Des 2026', '2027', '2028', '2029'], datasets: sets.map(([l, m, c, dash]) => ({ label: l, data: m.map((r) => +r[key].toFixed(1)), borderColor: css(c), backgroundColor: css(c), pointBackgroundColor: css(c), borderDash: dash || [], pointRadius: 4, tension: 0 })) },
+    options: { layout: { padding: { top: 10, right: 52 } }, interaction: pIdx, plugins: { legend: { position: 'bottom' }, refLines: { lines: [{ axis: 'y', value: ref, label: refL, side: ref === 50 ? 'left' : 'right', color: css('--muted') }] }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${pf(c.raw)}` } } }, scales: { x: noGrid, y: pctAxis(min, max) } },
+    plugins: [{ id: 'end', afterDatasetsDraw(ch) { const { ctx } = ch; ctx.save(); ctx.font = `700 12px ${css('--font')}`; ctx.textBaseline = 'middle'; ctx.fillStyle = css('--ink'); ch.data.datasets.forEach((d, i) => { const p = ch.getDatasetMeta(i); if (p.hidden) return; const e = p.data[3]; ctx.fillText(pf(d.data[3]), e.x + 9, e.y); }); ctx.restore(); } }],
+  }));
+  txt('f-pro-gblk', 'Tanpa kenaikan jabatan baru, porsi turun ke ', B(pf(M0[1].gblkp)), ` pada 2027 dan ${pf(M0[3].gblkp)} pada 2029. Minimal `, B(`${jagaLK} Lektor Kepala baru per tahun`), ` diperlukan agar tetap 30%; laju saat ini sekitar ${LJ.lk} per tahun.`);
+  proChart('ch-pro-gblk', 'gblkp', 30, 'Syarat unggul 30%', [['Tanpa kenaikan jabatan', M0, '--s4'], [`Laju saat ini (${LJ.lk} per tahun)`, M1, '--s1'], [`Target Renstra (${RATE.lk} per tahun)`, MR, '--s3', [6, 4]]], 20, 45);
+  const MU = model(s3Unggul, 0, 0);
+  txt('f-pro-s3', `Bila ${A.tb_non} dosen tugas belajar lulus merata sampai 2029, porsi doktor menjadi `, B(pf(M1[3].s3p)), `, karena ${PC.s3[3]} doktor pensiun. Syarat unggul 50% baru tercapai dengan sekitar `, B(`${s3Unggul} doktor baru per tahun`), '.');
+  proChart('ch-pro-s3', 's3p', 50, 'Syarat unggul 50%', [['Tanpa doktor baru', M0, '--s4'], [`Dosen tugas belajar lulus (${LJ.s3} per tahun)`, M1, '--s1'], [`Target Renstra (${RATE.s3} per tahun)`, MR, '--s3', [6, 4]], [`Menuju 50% (${s3Unggul} per tahun)`, MU, '--s2', [2, 4]]], 30, 55);
+
+  /* ----- Prediktif: pensiun ----- */
+  const P10 = A.pensiun10; let pensMode = 'dosen';
+  const gb10 = sum(P10, (r) => r.gb);
+  txt('f-pens10', B(`${gb10} dari ${K.gb} Guru Besar`), ` sekarang akan pensiun sampai 2036. Puncak terdekat ada pada 2028 dan 2029, saat ${sum(P10.filter((r) => r.tahun === 2028 || r.tahun === 2029), (r) => r.gb + r.lk)} Guru Besar dan Lektor Kepala pensiun.`);
+  seg('seg-pensiun', [['dosen', 'Dosen'], ['tendik', 'Tendik']], (v) => { pensMode = v; render('ch-pensiun10'); });
+  chart('ch-pensiun10', () => ({
+    type: 'bar',
+    data: { labels: P10.map((r) => (r.tahun === 2026 ? 'Des 2026' : r.tahun)), datasets: pensMode === 'dosen'
+      ? [['Guru Besar', 'gb', '--s2'], ['Lektor Kepala', 'lk', '--s1'], ['Jenjang lain', 'lain', '--c4']].map(([l, k, c]) => ({ label: l, data: P10.map((r) => r[k]), backgroundColor: css(c), stack: 's', borderColor: css('--panel'), borderWidth: { top: 2 } }))
+      : [{ label: 'Tendik tetap', data: P10.map((r) => r.tendik), backgroundColor: css('--s1'), borderRadius: 4 }] },
+    options: { layout: { padding: { top: 18 } }, plugins: { legend: { position: 'bottom' }, valueLabels: { enabled: pensMode === 'tendik' }, tooltip: { ...pIdx, callbacks: { footer: (it) => (pensMode === 'dosen' ? `Jumlah: ${sum(it, (x) => x.raw)} dosen` : '') } } }, scales: { x: { stacked: true, ...noGrid }, y: { stacked: true, ticks: { precision: 0 } } } },
+  }));
+  const DB = AF.map((r) => ({ kode: r.kode, a: +pc(r.gblk, r.dosen).toFixed(1), b: +pc(r.gblk_29, r.dosen).toFixed(1) })).sort((x, y) => y.a - x.a);
+  const jatuh = DB.filter((r) => r.a >= 30 && r.b < 30);
+  txt('f-dumb', B(`${DB.filter((r) => r.b < 30).length} dari ${DB.length} unit`), ` berada di bawah 30% pada 2029 bila tidak ada kenaikan jabatan`, jatuh.length ? `, termasuk ${jatuh.map((r) => r.kode).join(' dan ')} yang sekarang masih memenuhi.` : '.');
+  chart('ch-dumb', () => ({
+    type: 'bar',
+    data: { labels: DB.map((r) => r.kode), datasets: [
+      { type: 'line', label: 'Sekarang', data: DB.map((r) => r.a), showLine: false, pointRadius: 7, pointBackgroundColor: css('--s1'), backgroundColor: css('--s1'), borderColor: css('--panel'), pointBorderWidth: 2, order: 0 },
+      { type: 'line', label: '2029 tanpa kenaikan jabatan', data: DB.map((r) => r.b), showLine: false, pointRadius: 7, pointBackgroundColor: css('--s4'), backgroundColor: css('--s4'), borderColor: css('--panel'), pointBorderWidth: 2, order: 0 },
+      { label: 'Selisih', data: DB.map((r) => [r.b, r.a]), backgroundColor: css('--c5'), barThickness: 4, order: 2 },
+    ] },
+    options: { indexAxis: 'y', layout: { padding: { top: 18 } }, plugins: { legend: { position: 'bottom', labels: { filter: (i) => i.text !== 'Selisih' } }, refLines: { lines: [{ axis: 'x', value: 30, label: 'Syarat unggul 30%', color: css('--muted') }] }, tooltip: { ...pIdx, axis: 'y', filter: (i) => i.dataset.label !== 'Selisih', callbacks: { label: (c) => `${c.dataset.label}: ${pf(c.raw)}` } } }, scales: { x: pctAxis(), y: { offset: true, ...noGrid } } },
+  }));
+
+  /* ----- Prediktif: ketahanan prodi ----- */
+  const D9 = [...A.doktor29].sort((a, b) => a.gb29 - b.gb29 || b.gb - a.gb);
+  const kr = D9.filter((r) => r.gb29 < 2);
+  txt('f-dok29', B(`S3 ${kr.map((r) => r.prodi).join(', ')}`), ` akan kehilangan seluruh ${kr[0] ? kr[0].gb : 0} Guru Besarnya sampai 2029 bila tidak diganti, di bawah syarat minimal 2 orang. ${D9.filter((r) => r.gb29 === 2).length} program lain tepat di batas.`);
+  chart('ch-dok29', () => ({
+    type: 'bar',
+    data: { labels: D9.map((r) => wrap(r.prodi)), datasets: [{ label: 'Sekarang', data: D9.map((r) => r.gb), backgroundColor: css('--c4'), borderRadius: 3, maxBarThickness: 13 }, { label: '2029 tanpa pengganti', data: D9.map((r) => r.gb29), backgroundColor: D9.map((r) => (r.gb29 < 2 ? css('--s4') : css('--s1'))), borderRadius: 3, maxBarThickness: 13 }] },
+    options: { indexAxis: 'y', layout: { padding: { right: 24, top: 18 } }, plugins: { legend: { position: 'bottom', labels: { generateLabels: (c) => [['Sekarang', '--c4'], ['2029 tanpa pengganti', '--s1'], ['2029 di bawah syarat', '--s4']].map(([t, v], i) => ({ text: t, fillStyle: css(v), strokeStyle: 'transparent', fontColor: css('--muted'), pointStyle: 'rectRounded', datasetIndex: Math.min(i, 1) })) }, onClick: () => {} }, valueLabels: { enabled: true, zero: true }, refLines: { lines: [{ axis: 'x', value: 2, label: 'Minimal 2', color: css('--muted') }] }, tooltip: pIdx }, scales: { x: { min: 0, max: 6, ticks: { stepSize: 1 } }, y: { ...noGrid, ticks: { autoSkip: false, font: { size: 11 } } } } },
+  }));
+  const P9 = A.prodi29; const p9now = P9.filter((r) => r.kini < 5).length;
+  txt('f-prodi29', 'Jumlah program studi dengan kurang dari 5 dosen tetap naik dari ', B(String(p9now)), ' menjadi ', B(String(P9.length)), ` pada 2029 bila dosen yang pensiun tidak diganti (dari ${A.n_prodi_duk} prodi di DUK).`);
+  $('tbl-prodi29').parentElement.classList.add('tall');
+  table('tbl-prodi29', [
+    { label: 'Program studi', key: 'prodi', render: (r) => el('span', {}, el('b', {}, `${r.jenjang} `), r.prodi) },
+    { label: 'Sekarang', align: 'r', render: (r) => r.kini }, { label: '2029', align: 'r', render: (r) => el('b', { class: r.nanti <= 2 ? 'bad-t' : '' }, r.nanti) },
+    { label: 'Dosen', render: (r) => el('span', { class: 'dots', title: `${r.nanti} dari ${r.kini} dosen tersisa` }, ...Array.from({ length: Math.max(5, r.kini) }, (_, i) => el('i', { class: i < r.nanti ? 'on' : i < r.kini ? 'out' : '' }))) },
+  ], P9);
+
+  /* ----- Preskriptif: simulasi ----- */
+  const SL = [
+    { k: 's3', l: 'Doktor baru', max: 90, d: LJ.s3 }, { k: 'lk', l: 'Lektor Kepala baru', max: 80, d: LJ.lk }, { k: 'gb', l: 'Guru Besar baru', max: 45, d: LJ.gb },
+  ];
+  const sv = Object.fromEntries(SL.map((s) => [s.k, s.d]));
+  const PRE = [['Tanpa tindakan', { s3: 0, lk: 0, gb: 0 }], ['Laju saat ini', { s3: LJ.s3, lk: LJ.lk, gb: LJ.gb }], ['Target Renstra', RATE], ['Unggul 50% dan 30%', { s3: s3Unggul, lk: Math.max(jagaLK, LJ.lk), gb: LJ.gb }]];
+  const SI = {};
+  $('sliders').replaceChildren(...SL.map((s) => {
+    const inp = el('input', { type: 'range', min: 0, max: s.max, step: 1, value: s.d, id: `sl-${s.k}`, oninput: (e) => { sv[s.k] = +e.target.value; drawSim(); } });
+    const out = el('output', { for: `sl-${s.k}` }); SI[s.k] = { inp, out };
+    return el('div', { class: 'slider' }, el('label', { for: `sl-${s.k}` }, s.l), out, inp);
+  }));
+  $('presets').replaceChildren(...PRE.map(([l, v]) => el('button', { type: 'button', class: 'btn-ghost', 'data-p': l, onclick: () => { Object.assign(sv, v); SL.forEach((s) => { SI[s.k].inp.value = sv[s.k]; }); drawSim(); } }, l)));
+  const T29 = Object.fromEntries(D.renstra.map((r) => [r.kunci, r.target['2029']]));
+  const drawSim = () => {
+    SL.forEach((s) => { SI[s.k].out.textContent = `${sv[s.k]} per tahun`; SI[s.k].inp.style.setProperty('--p', `${(sv[s.k] / s.max) * 100}%`); });
+    [...$('presets').children].forEach((b, i) => b.setAttribute('aria-pressed', String(SL.every((s) => PRE[i][1][s.k] === sv[s.k]))));
+    const m = model(sv.s3, sv.gb, sv.lk); const e = m[3];
+    const cards = [['Doktor', e.s3p, 50, T29.s3], ['Guru Besar + Lektor Kepala', e.gblkp, 30, T29.gb + T29.lk], ['Guru Besar', e.gbp, null, T29.gb], ['Lektor Kepala', e.lkp, null, T29.lk]];
+    $('sim-out').replaceChildren(...cards.map(([l, v, u, r]) => el('div', { class: 'sim-card' }, el('span', {}, `${l}, 2029`), el('b', {}, pf(v)),
+      el('small', { class: v >= r ? 'ok-t' : 'warn-t' }, `${v >= r ? '✓ mencapai' : '✕ di bawah'} Renstra ${r}%`), u ? el('small', { class: v >= u ? 'ok-t' : 'bad-t' }, `${v >= u ? '✓ mencapai' : '✕ di bawah'} syarat unggul ${u}%`) : el('small', {}, `${nf(Math.round(v * N / 100))} orang`))));
+    const bad = [];
+    if (sv.lk * 3 > A.calon[2].calon) bad.push(`Lektor Kepala baru (${sv.lk * 3}) melebihi ${A.calon[2].calon} Lektor bergelar doktor yang tersedia`);
+    if (sv.gb * 3 > A.calon[1].siap) bad.push(`Guru Besar baru (${sv.gb * 3}) melebihi ${A.calon[1].siap} calon yang siap`);
+    if (sv.s3 * 3 > A.tb_non) bad.push(`doktor baru (${sv.s3 * 3}) perlu tambahan ${sv.s3 * 3 - A.tb_non} dosen studi lanjut di luar ${A.tb_non} yang sedang tugas belajar`);
+    txt('f-sim', bad.length ? B('Yang perlu disiapkan: ') : B('Jumlah calon yang ada cukup untuk skenario ini. '), bad.join('; ') + (bad.length ? '.' : ''));
+    render('ch-sim');
+  };
+  builders['ch-sim'] = () => {
+    const m = model(sv.s3, sv.gb, sv.lk);
+    return {
+      type: 'line',
+      data: { labels: ['Des 2026', '2027', '2028', '2029'], datasets: [['Doktor (garis putus: unggul 50%)', 's3p', '--s1'], ['Guru Besar + Lektor Kepala (garis putus: unggul 30%)', 'gblkp', '--s2']].map(([l, k, c]) => ({ label: l, data: m.map((r) => +r[k].toFixed(1)), borderColor: css(c), backgroundColor: css(c), pointBackgroundColor: css(c), pointRadius: 5 })) },
+      options: { animation: false, layout: { padding: { top: 14, right: 12 } }, interaction: pIdx, plugins: { legend: { position: 'bottom' }, refLines: { lines: [{ axis: 'y', value: 50, color: css('--s1') }, { axis: 'y', value: 30, color: css('--s2') }] }, tooltip: { callbacks: { label: (c) => `${c.dataset.label.split(' (')[0]}: ${pf(c.raw)}` } } }, scales: { x: { offset: true, ...noGrid }, y: { ...pctAxis(15, 65) } } },
+      plugins: [{ id: 'sl', afterDatasetsDraw(ch) { const { ctx } = ch; ctx.save(); ctx.font = `600 12px ${css('--font')}`; ctx.fillStyle = css('--ink'); ctx.textAlign = 'center'; const [a, b] = [ch.getDatasetMeta(0), ch.getDatasetMeta(1)]; [a, b].forEach((mt, d) => { if (mt.hidden) return; mt.data.forEach((e, i) => { const o = [a, b][1 - d].data[i]; const up = o.y === e.y ? d === 0 : e.y < o.y; ctx.textBaseline = up ? 'bottom' : 'top'; tx(ctx, pf(ch.data.datasets[d].data[i]), e.x, e.y + (up ? -8 : 9)); }); }); ctx.restore(); } }],
+    };
+  };
+  drawSim();
+
+  /* ----- Preskriptif: calon ----- */
+  const CA = A.calon;
+  txt('f-calon', 'Kebutuhan Lektor Kepala (', B(nf(CA[2].butuh)), `) melebihi seluruh Lektor bergelar doktor (${nf(CA[2].calon)}), sehingga studi lanjut Lektor harus berjalan bersamaan. Untuk doktor, dosen tugas belajar baru memenuhi `, B(`${CA[0].siap} dari ${CA[0].butuh}`), ' kebutuhan.');
+  chart('ch-calon', () => ({
+    type: 'bar',
+    data: { labels: CA.map((r) => r.l), datasets: [['Kebutuhan sampai 2029', 'butuh', '--s4'], ['Calon siap', 'siap', '--s1'], ['Seluruh calon', 'calon', '--c4']].map(([l, k, c]) => ({ label: l, data: CA.map((r) => r[k]), backgroundColor: css(c), borderRadius: 4, maxBarThickness: 22 })) },
+    options: { indexAxis: 'y', layout: { padding: { right: 40 } }, plugins: { legend: { position: 'bottom' }, valueLabels: { enabled: true }, tooltip: pIdx }, scales: { x: { display: false }, y: noGrid } },
+  }));
+  table('tbl-calon', [
+    { label: 'Kebutuhan', render: (r) => B(r.l) }, { label: 'Seluruh calon', key: 'ket' }, { label: 'Siap', align: 'r', render: (r) => el('b', { class: r.siap >= r.butuh ? 'ok-t' : 'bad-t' }, `${Math.round(pc(r.siap, r.butuh))}%`) },
+  ], CA.map((r, i) => ({ ...r, ket: ['Dosen nondoktor di bawah 50 tahun', 'Lektor Kepala bergelar doktor yang belum pensiun', 'Lektor bergelar doktor yang belum pensiun'][i] })));
+
+  /* ----- Preskriptif: fakultas ----- */
+  const PF = AF.filter((r) => r.kode !== 'SPs').map((r) => ({ kode: r.kode, dosen: r.dosen, x: Math.max(0, -r.gap_s3), y: Math.max(0, -r.gap_gblk) }));
+  const PFs = [...PF].sort((a, b) => b.x + b.y - a.x - a.y);
+  txt('f-prio', B(`${PFs[0].kode} dan ${PFs[1].kode}`), ` paling mendesak karena kurang di dua syarat sekaligus. ${PFs[2].kode} menyusul di urutan ketiga.`);
+  chart('ch-prio', () => ({
+    type: 'bubble',
+    data: { datasets: [{ label: 'Fakultas', data: PF.map((r) => ({ x: r.x, y: r.y, r: Math.max(6, Math.sqrt(r.dosen) * .95) })), backgroundColor: PF.map((r) => rgba(css(PFs.indexOf(PFs.find((q) => q.kode === r.kode)) < 2 ? '--s4' : '--s1'), .55)), borderColor: PF.map((r) => css(PFs.findIndex((q) => q.kode === r.kode) < 2 ? '--s4' : '--s1')), borderWidth: 1.5 }] },
+    options: { layout: { padding: { right: 20, top: 8 } }, plugins: { legend: { display: false }, ptLabels: { labels: PF.map((r) => r.kode) }, tooltip: { callbacks: { label: (c) => `${PF[c.dataIndex].kode}: kurang ${c.raw.x} doktor dan ${c.raw.y} GB + LK` } } }, scales: { x: { min: -4, max: 60, ticks: { callback: (v) => (v < 0 ? '' : v) }, title: { display: true, text: 'Kekurangan doktor untuk 50% (orang)' } }, y: { min: -3, max: 35, ticks: { callback: (v) => (v < 0 ? '' : v) }, title: { display: true, text: 'Kekurangan GB + LK untuk 30% (orang)' } } } },
+  }));
+  let alok = 'a_s3'; const AL = { a_s3: ['doktor baru', 's3'], a_gb: ['Guru Besar baru', 'gb'], a_lk: ['Lektor Kepala baru', 'lk'] };
+  const drawAlok = () => {
+    const rs = [...AF].sort((a, b) => b[alok] - a[alok]);
+    txt('f-alok', `Dari ${nf(KB[AL[alok][1]])} ${AL[alok][0]} sampai 2029, `, B(`${rs[0].kode} ${rs[0][alok]}`), ` dan ${rs[1].kode} ${rs[1][alok]} orang mendapat porsi terbesar, kira-kira ${Math.ceil(rs[0][alok] / 3)} orang per tahun.`);
+    render('ch-alok');
+  };
+  builders['ch-alok'] = () => {
+    const rs = [...AF].filter((r) => r[alok] > 0).sort((a, b) => b[alok] - a[alok]);
+    return { type: 'bar', data: { labels: rs.map((r) => r.kode), datasets: [{ label: AL[alok][0], data: rs.map((r) => r[alok]), backgroundColor: css('--s1'), borderRadius: 4, maxBarThickness: 26 }] },
+      options: { indexAxis: 'y', layout: { padding: { right: 34 } }, plugins: { legend: { display: false }, valueLabels: { enabled: true }, tooltip: { callbacks: { label: (c) => `${c.raw} ${AL[alok][0]} sampai 2029, sekitar ${(c.raw / 3).toFixed(1).replace('.', ',')} per tahun` } } }, scales: { x: { display: false }, y: noGrid } } };
+  };
+  seg('seg-alok', [['a_s3', 'Doktor'], ['a_gb', 'Guru Besar'], ['a_lk', 'Lektor Kepala']], (v) => { alok = v; drawAlok(); });
+  drawAlok();
+
+  /* ----- Preskriptif: rekomendasi ----- */
+  const g2 = [...AF].sort((a, b) => a.gap_s3 - b.gap_s3).slice(0, 2);
+  const t29 = A.tendik29; const last = D.bkd.ringkas[D.bkd.ringkas.length - 1];
+  const RECS = [
+    ['Segera', 'Jaga Guru Besar dan Lektor Kepala tetap di atas 30%', `Hanya ${K.gb + K.lk - Math.ceil(.3 * N)} orang di atas batas, dan ${PC.gb[3] + PC.lk[3]} akan pensiun sampai 2029.`, `Minimal ${jagaLK} Lektor Kepala baru per tahun; ${CA[2].siap} Lektor bergelar doktor siap didampingi`, 'prediktif/proyeksi'],
+    ['Segera', `Siapkan pengganti Guru Besar di S3 ${kr.map((r) => r.prodi).join(', ')}`, `${kr[0] ? kr[0].gb - kr[0].gb29 : 0} dari ${kr[0] ? kr[0].gb : 0} Guru Besar pensiun sampai 2029; syarat minimal 2 orang per program doktor.`, 'Minimal 2 Guru Besar baru atau pindahan homebase sebelum yang sekarang pensiun', 'prediktif/prodi'],
+    ['Segera', 'Perluas studi lanjut doktor di luar dosen yang sedang tugas belajar', `${A.tb_non} dosen tugas belajar hanya menutup ${Math.round(pc(CA[0].siap, CA[0].butuh))}% kebutuhan ${CA[0].butuh} doktor.`, `Sekitar ${RATE.s3} doktor baru per tahun, dimulai dari ${g2.map((r) => r.kode).join(' dan ')}`, 'preskriptif/fakultas'],
+    ['2027', 'Percepat usulan Guru Besar', `Laju ${LJ.gb} orang per tahun, sedangkan target Renstra perlu ${RATE.gb}. Ada ${CA[1].siap} Lektor Kepala bergelar doktor yang siap.`, `${RATE.gb} Guru Besar baru per tahun; dahulukan ${lmK} orang yang sudah 6 tahun atau lebih di jenjangnya`, 'diagnostik/kenaikan'],
+    ['2027', 'Tata ulang homebase dan formasi prodi yang dosennya sedikit', `Prodi dengan kurang dari 5 dosen bertambah dari ${p9now} menjadi ${P9.length} bila tidak ada pengganti.`, 'Tidak ada prodi di bawah 5 dosen tetap; formasi baru diarahkan ke prodi yang ditinggal pensiun', 'prediktif/prodi'],
+    ['Tiap semester', 'Peringatan dini beban kerja dosen', `${sbN(SBK[0][1], last.semester)} dari ${last.tidak_memenuhi} dosen yang tidak memenuhi BKD ${last.semester} kekurangan SKS.`, 'Cek beban SKS di tengah semester dan bagikan tugas sebelum penilaian', 'bkd/sebab'],
+    ['2027–2029', 'Siapkan pengganti dan kualifikasi tendik', `${t29.pensiun} tendik tetap pensiun sampai 2029, ${t29.pens_jft} di antaranya pejabat fungsional.`, `Daftar pengganti per posisi kunci; tambah sekitar ${Math.max(0, Math.ceil(D.renstra.find((r) => r.kunci === 'tendik_s2').target['2029'] * K.tendik / 100) - t29.s2 + t29.pens_s2)} tendik S2 untuk mencapai 11% sambil menutup yang pensiun`, 'rencana/tendik'],
+  ];
+  $('recs').replaceChildren(...RECS.map(([w, j, d, t, h], i) => el('li', { class: 'rec' },
+    el('span', { class: 'rec-n' }, i + 1),
+    el('div', { class: 'rec-main' }, el('h3', {}, j), el('p', {}, d)),
+    el('div', { class: 'rec-t' }, el('span', { class: 'lbl' }, 'Target'), el('p', {}, t)),
+    el('div', { class: 'rec-side' }, el('span', { class: `pill ${w === 'Segera' ? 'bad' : 'mute'}` }, w), el('a', { href: `#${h}` }, 'Lihat data')))));
+
+  /* ----- Ringkasan: alur analisis ----- */
+  $('flow').replaceChildren(...[
+    ['Deskriptif', 'Apa yang terjadi?', [B(pf(K.doktor_pct)), ' doktor dan ', B(pf(K.gblk_pct)), ' Guru Besar + Lektor Kepala. Syarat 30% baru terlewati tipis.'], 'fakultas'],
+    ['Diagnostik', 'Mengapa begitu?', ['Hanya ', B(pf(pM)), ` dosen di bawah 45 tahun bergelar doktor. ${g2.map((r) => r.kode).join(' dan ')} paling kekurangan.`], 'diagnostik'],
+    ['Prediktif', 'Apa yang akan terjadi?', ['Tanpa kenaikan jabatan, GB + LK turun ke ', B(pf(M0[1].gblkp)), ' pada 2027 dan ', B(pf(M0[3].gblkp)), ' pada 2029.'], 'prediktif'],
+    ['Preskriptif', 'Apa yang harus dilakukan?', ['Minimal ', B(`${jagaLK} Lektor Kepala`), ' baru dan sekitar ', B(`${RATE.s3} doktor`), ' baru per tahun.'], 'preskriptif'],
+  ].map(([a, q, t, h], i) => el('a', { class: 'flow-step', href: `#${h}` }, el('span', { class: 'flow-k' }, el('i', {}, i + 1), a), el('b', { class: 'flow-q' }, q), el('p', {}, ...t))));
+
+  /* =================== 15. Peta jalan pengembangan =================== */
+  const TG = Object.fromEntries(D.rencana.target.map((r) => [r.kunci, YRS.map((y) => r.target[y])]));
+  const cum = (k) => D.kebutuhan.map((r) => r[k]);
+  let pt = 0; const tp9 = D.pensiun.map((r) => { pt += r.tendik_tetap; return pt; });
+  const PG = {
+    D1: { now: `${K.tanpa_jabatan} dosen`, to: 'di atas 95%', span: `Selesaikan ${K.tanpa_jabatan} dosen, lalu jaga proporsi di atas 95%`, p: [K.ja_pct, 95, 100], pl: 'Dosen yang memiliki jabatan akademik' },
+    D2: { now: pf(K.doktor_pct), to: '43%', v: cum('s3'), f: (v) => `+${v}`, u: 'doktor baru (kumulatif)', p: [K.doktor_pct, 43, 60], pl: 'Dosen tetap bergelar doktor' },
+    D3: { now: pf(D.renstra[1].capaian), to: '16%', v: cum('gb'), f: (v) => `+${v}`, u: 'Guru Besar baru (kumulatif)', p: [D.renstra[1].capaian, 16, 25], pl: 'Guru Besar' },
+    D4: { now: pf(D.renstra[2].capaian), to: '22%', v: cum('lk'), f: (v) => `+${v}`, u: 'Lektor Kepala baru (kumulatif)', p: [D.renstra[2].capaian, 22, 30], pl: 'Lektor Kepala' },
+    D5: { now: '–', to: '30%', v: TG.sertifikasi, f: (v) => `${v}%`, u: 'dosen bersertifikat (target)' },
+    D6: { now: '–', to: '45%', v: TG.tridarma_pt_lain, f: (v) => `${v}%`, u: 'dosen bertridarma di PT lain (target)', x: ['dosen praktisi industri', TG.praktisi_industri] },
+    D7: { now: pf(K.bkd_pct), to: 'berkelanjutan', span: 'Berjalan setiap semester mengikuti siklus BKD', p: [K.bkd_pct, 100, 100], pl: 'Dosen yang memenuhi BKD' },
+    T1: { now: `S2 ${pf(K.tendik_s2_pct)}`, to: 'S2 11%', v: TG.tendik_s2, f: (v) => `${v}%`, u: 'tendik S2 ke atas (target)', p: [K.tendik_s2_pct, 11, 15], pl: 'Tendik berkualifikasi S2 ke atas', x: ['tendik S1', TG.tendik_s1] },
+    T2: { now: '–', to: '64%', v: TG.tendik_sertifikasi, f: (v) => `${v}%`, u: 'tendik bersertifikat (target)' },
+    T3: { now: `${K.tendik_jft} orang`, to: 'bertambah', span: `Bertambah setiap tahun dari ${K.tendik_jft} orang` },
+    T4: { now: `${pt} posisi`, to: 'terisi', v: tp9, f: (v) => String(v), u: 'tendik tetap pensiun yang perlu pengganti (kumulatif)' },
+    T5: { now: '–', to: 'berkelanjutan', span: 'Berjalan mengikuti siklus analisis beban kerja' },
+  };
+  const meter = (l, now, tgt, unggul, max, sub) => el('div', { class: 'meter' }, el('div', { class: 'meter-top' }, el('span', {}, l), el('b', {}, pf(now), el('small', {}, ` → ${tgt}%`))),
+    el('div', { class: 'meter-bar' }, el('span', { style: `width:${(now / max) * 100}%` }), el('em', { style: `left:${(now / max) * 100}%;width:${Math.max(0, (tgt - now) / max) * 100}%` }), el('i', { style: `left:${(tgt / max) * 100}%` })), el('small', {}, sub));
+  const rs = Object.fromEntries(D.renstra.map((r) => [r.kunci, r]));
+  $('met-dosen').replaceChildren(
+    meter('Doktor', rs.s3.capaian, T29.s3, 50, 60, `Perlu ${KB.s3} doktor baru sampai 2029`), meter('Guru Besar', rs.gb.capaian, T29.gb, null, 25, `Perlu ${KB.gb} Guru Besar baru sampai 2029`), meter('Lektor Kepala', rs.lk.capaian, T29.lk, null, 30, `Perlu ${KB.lk} Lektor Kepala baru sampai 2029`));
+  $('met-tendik').replaceChildren(
+    meter('Berkualifikasi S1', rs.tendik_s1.capaian, T29.tendik_s1, null, 70, `${nf(rs.tendik_s1.jumlah)} dari ${nf(K.tendik)} tendik sekarang`), meter('Berkualifikasi S2 ke atas', rs.tendik_s2.capaian, T29.tendik_s2, null, 16, `${rs.tendik_s2.jumlah} tendik sekarang`),
+    el('div', { class: 'meter' }, el('div', { class: 'meter-top' }, el('span', {}, 'Tendik tetap pensiun'), el('b', {}, nf(pt), el('small', {}, ' sampai 2029'))), el('div', { class: 'meter-split' }, ...D.pensiun.map((r, i) => el('span', { style: `flex:${r.tendik_tetap}`, title: `${r.label}: ${r.tendik_tetap}` }, i ? String(r.tendik_tetap) : ''))), el('small', {}, `Des 2026: ${D.pensiun[0].tendik_tetap} · 2027: ${D.pensiun[1].tendik_tetap} · 2028: ${D.pensiun[2].tendik_tetap} · 2029: ${D.pensiun[3].tendik_tetap}`)));
+  const roadmap = (key) => {
+    const rows = D.rencana[key]; let pick = rows[key === 'dosen' ? 1 : 0].kode;
+    const draw = () => {
+      $(`rm-${key}`).replaceChildren(
+        el('div', { class: 'rm-row rm-head' }, el('span', {}, 'Program'), el('span', { class: 'rm-now' }, 'Sekarang'), ...YRS.map((y) => el('span', { class: 'rm-y' }, y)), el('span', { class: 'rm-to' }, 'Sasaran 2029')),
+        ...rows.map((r) => {
+          const g = PG[r.kode]; const mx = g.v ? Math.max(...g.v) : 1;
+          return el('button', { type: 'button', class: `rm-row${r.kode === pick ? ' on' : ''}`, 'aria-pressed': String(r.kode === pick), onclick: () => { pick = r.kode; draw(); } },
+            el('span', { class: 'rm-name' }, el('i', {}, r.kode), el('span', {}, el('b', {}, r.program), g.v ? el('small', {}, g.u) : null)),
+            el('span', { class: 'rm-now' }, g.now),
+            ...(g.v ? g.v.map((v, i) => el('span', { class: 'rm-cell', 'data-y': YRS[i] }, el('b', {}, g.f(v)), el('i', { style: `height:${Math.round(4 + (v / mx) * 26)}px` }))) : [el('span', { class: 'rm-span' }, el('span', {}, g.span))]),
+            el('span', { class: 'rm-to' }, g.to));
+        }));
+      const r = rows.find((x) => x.kode === pick); const g = PG[pick];
+      $(`pd-${key}`).replaceChildren(
+        el('div', { class: 'pd-left' }, el('span', { class: 'lbl' }, `Program ${r.kode}`), el('h2', {}, r.program), el('p', { class: 'pd-sas' }, r.sasaran),
+          g.p ? el('div', { class: 'meter flat' }, el('div', { class: 'meter-top' }, el('span', {}, g.pl), el('b', {}, pf(g.p[0]))), el('div', { class: 'meter-bar' }, el('span', { style: `width:${(g.p[0] / g.p[2]) * 100}%` }), el('i', { style: `left:calc(${(g.p[1] / g.p[2]) * 100}% - 2px)` })), el('small', {}, `Garis tegak: sasaran ${g.p[1]}%`)) : el('p', { class: 'note' }, 'Capaian saat ini belum tersedia di sumber data.')),
+        el('div', { class: 'pd-steps' }, el('span', { class: 'lbl' }, 'Langkah kegiatan'), el('ol', {}, ...r.langkah.map((x) => el('li', {}, x)))),
+        el('div', { class: 'pd-chart' }, el('span', { class: 'lbl' }, g.v ? 'Target per tahun' : 'Target per tahun'), g.v ? el('div', { class: 'chart-box xs' }, el('canvas', { id: `ch-pd-${key}`, role: 'img', 'aria-label': `Target per tahun ${r.program}` })) : el('p', { class: 'note' }, 'Program ini berjalan sepanjang 2026–2029 dan tidak memiliki target angka per tahun.')));
+      if (charts[`ch-pd-${key}`]) { charts[`ch-pd-${key}`].destroy(); delete charts[`ch-pd-${key}`]; }
+      delete builders[`ch-pd-${key}`];
+      if (g.v) {
+        chart(`ch-pd-${key}`, () => ({
+          type: 'bar', data: { labels: YRS, datasets: [{ label: g.u, data: g.v, backgroundColor: css('--s1'), borderRadius: 4, maxBarThickness: 34 }, ...(g.x ? [{ label: g.x[0], data: g.x[1], backgroundColor: css('--s2'), borderRadius: 4, maxBarThickness: 34 }] : [])] },
+          options: { layout: { padding: { top: 18 } }, plugins: { legend: { display: true, position: 'bottom' }, valueLabels: { enabled: true, format: g.f }, tooltip: pIdx }, scales: { x: noGrid, y: { display: false, beginAtZero: true } } },
+        }));
+      }
+    };
+    draw();
+  };
+  roadmap('dosen'); roadmap('tendik');
 
   show(location.hash.slice(1));
 })();

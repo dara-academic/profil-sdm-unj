@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <div class="app">
@@ -49,12 +49,13 @@
         <button type="button" class="nav-btn" id="btn-prev" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="nav-btn" id="btn-next" aria-label="Halaman berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Bagian halaman"></div>
     </header>
 
     <main class="content">
-      <!-- 1. Ringkasan -->
-      <section class="page" data-group="Profil SDM" id="pg-ringkasan" data-title="Ringkasan" data-sub="Gambaran umum dosen dan tenaga kependidikan">
-        <div class="hero">
+
+<section class="page" data-group="Gambaran umum" id="pg-ringkasan" data-title="Ringkasan" data-sub="Gambaran umum dosen dan tenaga kependidikan">
+<div class="tab" data-tab="profil" data-title="Profil"><div class="hero">
           <div class="hero-text">
             <p class="eyebrow">Akreditasi Perguruan Tinggi · Instrumen IAPT 4.1</p>
             <h2>Profil Sumber Daya Manusia Universitas Negeri Jakarta</h2>
@@ -63,284 +64,139 @@
           </div>
           <div class="gauges" id="gauges"></div>
         </div>
-        <div class="kpis" id="kpis"></div>
-        <div class="grid">
-          <div class="card span-8">
-            <div class="card-head"><h2>Indikator kuantitatif SDM IAPT 4.1</h2><span class="tag">Ambang PTNBH</span></div>
-            <div class="table-wrap"><table class="tbl" id="tbl-indikator"></table></div>
-          </div>
-          <div class="card span-4">
-            <div class="card-head"><h2>Status terhadap syarat</h2></div>
-            <div class="chart-box sm"><canvas id="ch-status"></canvas></div>
-            <ul class="facts" id="facts"></ul>
-          </div>
-        </div>
-      </section>
+        
+<div class="kpis" id="kpis"></div>
+<div class="card flow-card"><div class="card-head"><h2>Dari data ke tindakan</h2><span class="hint">Klik kolom untuk membuka analisis lengkap</span></div><div class="flow" id="flow"></div></div></div>
 
-      <!-- 2. Renstra -->
-      <section class="page" data-group="Profil SDM" id="pg-renstra" data-title="Target Renstra" data-sub="Capaian terhadap target Renstra UNJ 2025–2029">
-        <div class="grid">
-          <div class="card span-7">
-            <div class="card-head"><h2>Capaian dan target</h2><span class="legend-inline"><i class="mk"></i>2026 <i class="mk t29"></i>2029</span></div>
-            <div id="renstra-bars"></div>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Tambahan dosen yang dibutuhkan</h2></div>
-            <p class="note">Kumulatif sejak Desember 2026, sudah memperhitungkan pensiun.</p>
-            <div class="chart-box sm"><canvas id="ch-kebutuhan"></canvas></div>
-            <div class="table-wrap"><table class="tbl compact" id="tbl-kebutuhan"></table></div>
-          </div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Proyeksi pensiun 2026–2029</h2>
-              <div class="seg" id="seg-pensiun"></div>
-            </div>
-            <div class="chart-box md"><canvas id="ch-pensiun"></canvas></div>
-            <p class="note">Batas usia 65 tahun untuk dosen, 70 tahun untuk Guru Besar, dan 58 tahun untuk tendik tetap (60 tahun untuk jabatan fungsional ahli madya dan guru).</p>
-          </div>
-        </div>
-      </section>
+<div class="tab" data-tab="indikator" data-title="Indikator akreditasi"><div class="grid"><div class="card span-8"><div class="card-head"><h2>Indikator kuantitatif SDM IAPT 4.1</h2><span class="tag">Ambang PTNBH</span></div><div class="table-wrap"><table class="tbl " id="tbl-indikator"></table></div></div>
+<div class="card span-4"><div class="card-head"><h2>Status terhadap syarat</h2></div><div class="chart-box sm"><canvas id="ch-status" role="img" aria-label="Jumlah syarat yang terpenuhi"></canvas></div><ul class="facts" id="facts"></ul></div></div></div></section>
 
-      <!-- 3. Tren -->
-      <section class="page" data-group="Profil SDM" id="pg-tren" data-title="Tren" data-sub="Perkembangan jabatan akademik, pendidikan, dan tenaga kependidikan">
-        <div class="grid">
-          <div class="card span-8">
-            <div class="card-head"><h2>Dosen tetap menurut jabatan akademik</h2>
-              <div class="seg" id="seg-tren"></div>
-            </div>
-            <div class="chart-box lg"><canvas id="ch-tren"></canvas></div>
-            <p class="note">2020–2024 dari Renstra UNJ 2025–2029 (Gambar 1.22); 2026 dari DUK September dan Desember serta PDDikti Oktober.</p>
-          </div>
-          <div class="card span-4">
-            <div class="card-head"><h2>Perubahan 2020 ke 2026</h2></div>
-            <div class="deltas" id="deltas"></div>
-            <h3 class="sub">Dosen bergelar doktor</h3>
-            <div class="table-wrap"><table class="tbl compact" id="tbl-tren-doktor"></table></div>
-          </div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Tenaga kependidikan, Januari 2025 dan Desember 2026</h2>
-              <div class="seg" id="seg-tendik"></div>
-            </div>
-            <div class="chart-box md"><canvas id="ch-tren-tendik"></canvas></div>
-          </div>
-        </div>
-      </section>
+<section class="page" data-group="Gambaran umum" id="pg-renstra" data-title="Target Renstra" data-sub="Capaian terhadap target Renstra UNJ 2025–2029">
+<div class="tab" data-tab="capaian" data-title="Capaian"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Capaian dan target</h2><span class="legend-inline"><i class="mk"></i>2026 <i class="mk t29"></i>2029</span></div><div id="renstra-bars"></div></div>
+<div class="card span-5"><div class="card-head"><h2>Target indikator SDM</h2></div><div class="table-wrap"><table class="tbl compact" id="tbl-target"></table></div></div>
+<div class="card span-12"><div class="card-head"><h2>Target tahunan</h2><select id="sel-target" class="inline" aria-label="Pilih indikator"></select></div><div class="chart-box md"><canvas id="ch-target" role="img" aria-label="Target Renstra per tahun"></canvas></div><p class="note" id="target-note"></p></div></div></div>
 
-      <!-- 4. Fakultas -->
-      <section class="page" data-group="Profil SDM" id="pg-fakultas" data-title="Fakultas" data-sub="Kualifikasi dan jabatan dosen tetap per fakultas">
-        <div class="grid">
-          <div class="card span-8">
-            <div class="card-head"><h2>Doktor dan Guru Besar + Lektor Kepala</h2><span class="legend-inline">Garis: syarat unggul 50% dan 30%</span></div>
-            <div class="chart-box lg"><canvas id="ch-fakultas"></canvas></div>
-          </div>
-          <div class="card span-4 detail" id="fak-detail"></div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Peta kinerja fakultas</h2><span class="hint">Warna lebih pekat berarti capaian lebih baik; untuk pensiun, lebih pekat berarti lebih banyak. Klik baris untuk detail.</span></div>
-            <div class="heatmap" id="heatmap"></div>
-          </div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Rincian per fakultas</h2><span class="hint">Klik judul kolom untuk mengurutkan, klik baris untuk melihat detail <button type="button" class="btn-ghost" data-csv="tbl-fakultas" data-name="dosen-per-fakultas">Unduh CSV</button></span></div>
-            <div class="table-wrap"><table class="tbl sortable clickable" id="tbl-fakultas"></table></div>
-          </div>
-        </div>
-      </section>
+<div class="tab" data-tab="kebutuhan" data-title="Kebutuhan dosen"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Tambahan dosen yang dibutuhkan</h2></div><div class="chart-box lg"><canvas id="ch-kebutuhan" role="img" aria-label="Tambahan doktor, Guru Besar, dan Lektor Kepala per tahun"></canvas></div><p class="note">Kumulatif sejak Desember 2026, sudah memperhitungkan pensiun.</p></div>
+<div class="card span-5"><div class="card-head"><h2>Angka per tahun</h2></div><div class="table-wrap"><table class="tbl compact" id="tbl-kebutuhan"></table></div></div></div></div></section>
 
-      <!-- 5. Jabatan -->
-      <section class="page" data-group="Profil SDM" id="pg-jabatan" data-title="Jabatan" data-sub="Proporsi jabatan fungsional dosen tetap">
-        <div class="grid">
-          <div class="card span-5">
-            <div class="card-head"><h2>Komposisi jabatan</h2><div class="seg" id="seg-pembagi"></div></div>
-            <div class="chart-box md"><canvas id="ch-jabatan"></canvas></div>
-            <div class="gblk" id="gblk"></div>
-          </div>
-          <div class="card span-7">
-            <div class="card-head"><h2>Sebaran per fakultas</h2></div>
-            <div class="chart-box lg"><canvas id="ch-jab-fak"></canvas></div>
-          </div>
-          <div class="card span-12">
-            <div class="table-wrap"><table class="tbl sortable" id="tbl-jab-fak"></table></div>
-            <p class="note">Pembagi semua dosen tetap mengikuti perhitungan BAN-PT. Pembagi tanpa PPPK menunjukkan jenjang karier dosen yang jabatannya dapat naik.</p>
-          </div>
-        </div>
-      </section>
+<section class="page" data-group="Dosen" id="pg-fakultas" data-title="Fakultas" data-sub="Kualifikasi dan jabatan dosen tetap per fakultas">
+<div class="tab" data-tab="perbandingan" data-title="Perbandingan"><div class="grid"><div class="card span-8"><div class="card-head"><h2>Doktor dan Guru Besar + Lektor Kepala</h2><span class="hint">Klik batang untuk melihat detail</span></div><div class="chart-box lg"><canvas id="ch-fakultas" role="img" aria-label="Persentase doktor dan GB + LK per fakultas"></canvas></div></div>
+<div class="card span-4 detail" id="fak-detail"></div></div></div>
 
-      <!-- 6. Program doktor -->
-      <section class="page" data-group="Profil SDM" id="pg-doktor" data-title="Program Doktor" data-sub="Guru Besar pada program doktor">
-        <div class="grid">
-          <div class="card span-7">
-            <div class="card-head"><h2>Porsi Guru Besar per program doktor</h2><span class="legend-inline">Garis: syarat unggul 50%</span></div>
-            <div class="chart-box lg"><canvas id="ch-doktor"></canvas></div>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Syarat</h2></div>
-            <div class="mini-grid" id="doktor-kpis"></div>
-            <div class="table-wrap"><table class="tbl compact sortable" id="tbl-doktor"></table></div>
-          </div>
-        </div>
-      </section>
+<div class="tab" data-tab="peta" data-title="Peta capaian"><div class="grid"><div class="card span-12"><div class="card-head"><h2>Peta capaian fakultas</h2><span class="hint">Warna lebih pekat berarti capaian lebih baik; untuk pensiun, lebih pekat berarti lebih banyak. Klik baris untuk detail.</span></div><div class="heatmap" id="heatmap"></div></div></div></div>
 
-      <!-- 7. BKD -->
-      <section class="page" data-group="Profil SDM" id="pg-bkd" data-title="Kinerja BKD" data-sub="Beban kerja dosen enam semester dari SISTER">
-        <div class="grid">
-          <div class="card span-8">
-            <div class="card-head"><h2>Dosen yang memenuhi BKD</h2><span class="hint">Klik titik untuk memilih semester</span></div>
-            <div class="chart-box md"><canvas id="ch-bkd"></canvas></div>
-          </div>
-          <div class="card span-4">
-            <label class="select-label" for="sel-sem">Semester</label>
-            <select id="sel-sem"></select>
-            <div class="mini-grid one" id="bkd-kpis"></div>
-          </div>
-          <div class="card span-6">
-            <div class="card-head"><h2>Memenuhi BKD per fakultas</h2></div>
-            <div class="chart-box md"><canvas id="ch-bkd-fak"></canvas></div>
-          </div>
-          <div class="card span-6">
-            <div class="card-head"><h2>Komposisi beban kerja (median SKS)</h2></div>
-            <div class="chart-box md"><canvas id="ch-bkd-komp"></canvas></div>
-          </div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Sebab tidak memenuhi</h2></div>
-            <div class="table-wrap"><table class="tbl compact" id="tbl-bkd-sebab"></table></div>
-          </div>
-        </div>
-      </section>
+<div class="tab" data-tab="rincian" data-title="Tabel rincian"><div class="grid"><div class="card span-12"><div class="card-head"><h2>Rincian per fakultas</h2><span class="hint">Klik judul kolom untuk mengurutkan <button type="button" class="btn-ghost" data-csv="tbl-fakultas" data-name="dosen-per-fakultas">Unduh CSV</button></span></div><div class="table-wrap"><table class="tbl sortable clickable" id="tbl-fakultas"></table></div></div></div></div></section>
 
-      <!-- 8. Tendik -->
-      <section class="page" data-group="Profil SDM" id="pg-tendik" data-title="Tendik" data-sub="Tenaga kependidikan menurut DUK Tendik Desember 2026 (aktif dan tugas belajar)">
-        <div class="kpis four" id="tendik-kpis"></div>
-        <div class="grid">
-          <div class="card span-4"><div class="card-head"><h2>Pendidikan terakhir</h2></div><div class="chart-box md"><canvas id="ch-t-pend"></canvas></div></div>
-          <div class="card span-4"><div class="card-head"><h2>Status kepegawaian</h2></div><div class="chart-box md"><canvas id="ch-t-status"></canvas></div></div>
-          <div class="card span-4"><div class="card-head"><h2>Jabatan</h2></div><div class="chart-box md"><canvas id="ch-t-jab"></canvas></div></div>
-        </div>
-      </section>
+<section class="page" data-group="Dosen" id="pg-jabatan" data-title="Jabatan Akademik" data-sub="Komposisi dan perkembangan jabatan dosen tetap">
+<div class="tab" data-tab="komposisi" data-title="Komposisi"><div class="grid"><div class="card span-5"><div class="card-head"><h2>Komposisi jabatan</h2><div class="seg" id="seg-pembagi"></div></div><div class="chart-box md"><canvas id="ch-jabatan" role="img" aria-label="Komposisi jabatan akademik"></canvas></div><div class="gblk" id="gblk"></div></div>
+<div class="card span-7"><div class="card-head"><h2>Sebaran per fakultas</h2></div><div class="chart-box lg"><canvas id="ch-jab-fak" role="img" aria-label="Sebaran jabatan per fakultas"></canvas></div></div>
+<div class="card span-12"><div class="table-wrap"><table class="tbl sortable" id="tbl-jab-fak"></table></div><p class="note">Pembagi semua dosen tetap mengikuti perhitungan BAN-PT. Pembagi tanpa PPPK menunjukkan jenjang karier dosen yang jabatannya dapat naik.</p></div></div></div>
 
-      <!-- 10. Kecukupan dosen prodi -->
-      <section class="page" data-group="Kesiapan Akreditasi" id="pg-prodi" data-title="Kecukupan Dosen Prodi" data-sub="Dosen tetap per program studi menurut PDDikti (Oktober 2026)">
-        <div class="kpis four" id="prodi-kpis"></div>
-        <div class="grid">
-          <div class="card span-7">
-            <div class="card-head"><h2>Sebaran jumlah dosen tetap per program studi</h2><span class="legend-inline">Syarat perlu: minimal 5 dosen tetap</span></div>
-            <div class="chart-box md"><canvas id="ch-prodi-dist"></canvas></div>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Status per jenjang</h2></div>
-            <div class="chart-box md"><canvas id="ch-prodi-jenjang"></canvas></div>
-          </div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Daftar program studi</h2><button type="button" class="btn-ghost" data-csv="tbl-prodi" data-name="dosen-per-prodi">Unduh CSV</button></div>
-            <div class="toolbar">
-              <input type="search" id="q-prodi" placeholder="Cari program studi" aria-label="Cari program studi">
-              <select id="f-jenjang" aria-label="Saring jenjang"></select>
-              <select id="f-fak" aria-label="Saring fakultas"></select>
-              <select id="f-status" aria-label="Saring status"></select>
-              <span class="count" id="prodi-count"></span>
-            </div>
-            <div class="table-wrap tall"><table class="tbl sortable" id="tbl-prodi"></table></div>
-            <p class="note">Status: kurang dari 5 belum memenuhi syarat perlu; tepat 5 memenuhi tetapi rentan bila ada dosen pensiun atau mutasi. Fakultas dipetakan dari homebase di DUK.</p>
-          </div>
-        </div>
-      </section>
+<div class="tab" data-tab="tren" data-title="Perkembangan 2020–2026"><div class="grid"><div class="card span-8"><div class="card-head"><h2>Dosen tetap menurut jabatan akademik</h2><div class="seg" id="seg-tren"></div></div><div class="chart-box lg"><canvas id="ch-tren" role="img" aria-label="Jumlah dosen per jabatan 2020 sampai 2026"></canvas></div><p class="note">2020–2024 dari Renstra UNJ 2025–2029 (Gambar 1.22); 2026 dari DUK September dan Desember serta PDDikti Oktober. Tahun 2025 tidak tersedia.</p></div>
+<div class="card span-4"><div class="card-head"><h2>Perubahan 2020 ke 2026</h2></div><div class="deltas" id="deltas"></div></div></div></div></section>
 
-      <!-- 11. Regenerasi -->
-      <section class="page" data-group="Kesiapan Akreditasi" id="pg-regenerasi" data-title="Demografi & Regenerasi" data-sub="Usia, pensiun, dan jenjang karier dosen serta tendik">
-        <div class="kpis four" id="regen-kpis"></div>
-        <div class="grid">
-          <div class="card span-7">
-            <div class="card-head"><h2>Jenjang karier dosen tetap</h2><span class="legend-inline">Calon kenaikan: dosen bergelar doktor di jenjang di bawahnya</span></div>
-            <div class="pipeline" id="pipeline"></div>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Pensiun dosen per fakultas, Des 2026–2029</h2></div>
-            <div class="chart-box md"><canvas id="ch-pensiun-fak"></canvas></div>
-          </div>
-          <div class="card span-6">
-            <div class="card-head"><h2>Usia dosen tetap</h2></div>
-            <div class="chart-box md"><canvas id="ch-usia"></canvas></div>
-          </div>
-          <div class="card span-6">
-            <div class="card-head"><h2>Usia tenaga kependidikan</h2></div>
-            <div class="chart-box md"><canvas id="ch-t-usia"></canvas></div>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Status kepegawaian dosen tetap</h2></div>
-            <div class="chart-box md"><canvas id="ch-status-dosen"></canvas></div>
-          </div>
-          <div class="card span-7">
-            <div class="card-head"><h2>Jabatan fungsional tertentu tendik</h2></div>
-            <div class="chart-box md"><canvas id="ch-jft-jenis"></canvas></div>
-          </div>
-        </div>
-      </section>
+<section class="page" data-group="Dosen" id="pg-prodi" data-title="Program Studi" data-sub="Kecukupan dosen dan Guru Besar pada program studi">
+<div class="tab" data-tab="kecukupan" data-title="Kecukupan dosen"><div class="kpis four" id="prodi-kpis"></div>
+<div class="grid"><div class="card span-7"><div class="card-head"><h2>Sebaran jumlah dosen tetap per program studi</h2><span class="legend-inline">Syarat perlu: minimal 5 dosen tetap</span></div><div class="chart-box md"><canvas id="ch-prodi-dist" role="img" aria-label="Sebaran program studi menurut jumlah dosen"></canvas></div></div>
+<div class="card span-5"><div class="card-head"><h2>Status per jenjang</h2></div><div class="chart-box md"><canvas id="ch-prodi-jenjang" role="img" aria-label="Status kecukupan per jenjang"></canvas></div></div></div></div>
 
-      <!-- 12. Rencana pengembangan -->
-      <section class="page" data-group="Kesiapan Akreditasi" id="pg-rencana" data-title="Rencana Pengembangan" data-sub="Program pengembangan SDM 2026–2029 berdasarkan Renstra UNJ 2025–2029">
-        <div class="grid">
-          <div class="card span-7">
-            <div class="card-head"><h2>Target tahunan Renstra</h2><select id="sel-target" class="inline" aria-label="Pilih indikator"></select></div>
-            <div class="chart-box md"><canvas id="ch-target"></canvas></div>
-            <p class="note" id="target-note"></p>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Target indikator SDM</h2></div>
-            <div class="table-wrap"><table class="tbl compact" id="tbl-target"></table></div>
-          </div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Program pengembangan dosen</h2></div>
-            <div class="programs" id="prog-dosen"></div>
-          </div>
-          <div class="card span-12">
-            <div class="card-head"><h2>Program pengembangan tenaga kependidikan</h2></div>
-            <div class="programs" id="prog-tendik"></div>
-          </div>
-        </div>
-      </section>
+<div class="tab" data-tab="doktor" data-title="Program doktor"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Porsi Guru Besar per program doktor</h2><span class="legend-inline">Garis: syarat unggul 50%</span></div><div class="chart-box lg"><canvas id="ch-doktor" role="img" aria-label="Porsi Guru Besar per program doktor"></canvas></div></div>
+<div class="card span-5"><div class="card-head"><h2>Syarat</h2></div><div class="mini-grid" id="doktor-kpis"></div><div class="table-wrap"><table class="tbl compact sortable" id="tbl-doktor"></table></div></div></div></div>
 
-      <!-- 13. Tata kelola -->
-      <section class="page" data-group="Kesiapan Akreditasi" id="pg-tatakelola" data-title="Tata Kelola SDM" data-sub="Siklus PPEPP, fungsi manajemen, dan dokumen kebijakan">
-        <div class="kpis three" id="akun-kpis"></div>
-        <div class="card">
-          <div class="card-head"><h2>Siklus pengelolaan SDM (PPEPP)</h2></div>
-          <ol class="cycle" id="cycle"></ol>
-        </div>
-        <div class="grid">
-          <div class="card span-7">
-            <div class="card-head"><h2>Fungsi manajemen</h2></div>
-            <div class="fungsi" id="fungsi"></div>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Dokumen kebijakan</h2></div>
-            <div class="table-wrap"><table class="tbl compact" id="tbl-dokumen"></table></div>
-            <h3 class="sub">Sistem informasi pendukung</h3>
-            <div class="chips" id="chips"></div>
-          </div>
-        </div>
-      </section>
+<div class="tab" data-tab="daftar" data-title="Daftar program studi"><div class="grid"><div class="card span-12"><div class="card-head"><h2>Daftar program studi</h2><button type="button" class="btn-ghost" data-csv="tbl-prodi" data-name="dosen-per-prodi">Unduh CSV</button></div><div class="toolbar"><input type="search" id="q-prodi" placeholder="Cari program studi" aria-label="Cari program studi"><select id="f-jenjang" aria-label="Saring jenjang"></select><select id="f-fak" aria-label="Saring fakultas"></select><select id="f-status" aria-label="Saring status"></select><span class="count" id="prodi-count"></span></div><div class="table-wrap tall"><table class="tbl sortable" id="tbl-prodi"></table></div><p class="note">Dosen tetap menurut PDDikti Oktober 2026. Kurang dari 5 belum memenuhi syarat perlu; tepat 5 memenuhi tetapi rentan bila ada dosen pensiun atau mutasi. Fakultas dipetakan dari homebase di DUK.</p></div></div></div></section>
 
-      <!-- 9. Sumber -->
-      <section class="page" data-group="Lainnya" id="pg-sumber" data-title="Sumber" data-sub="Sumber data dan catatan metodologi">
-        <div class="grid">
-          <div class="card span-7">
-            <div class="card-head"><h2>Sumber data</h2></div>
-            <ul class="sources" id="sources"></ul>
-          </div>
-          <div class="card span-5">
-            <div class="card-head"><h2>Catatan</h2></div>
-            <ul class="sources">
-              <li>Dosen tetap dihitung dari status PNS, PPPK, dan dosen tetap PTNBH.</li>
-              <li>Ambang batas mengikuti IAPT 4.1 untuk PTNBH.</li>
-              <li>Target dosen bergelar S3 mengikuti IKK 8.6.1 Renstra.</li>
-              <li>Dashboard hanya memuat angka rekap, tanpa data pribadi dosen dan tenaga kependidikan.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+<section class="page" data-group="Dosen" id="pg-demografi" data-title="Demografi Dosen" data-sub="Usia, status, gender, dan jenjang karier dosen tetap">
+<div class="tab" data-tab="usia" data-title="Usia dan status"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Usia dosen tetap</h2></div><div class="chart-box md"><canvas id="ch-usia" role="img" aria-label="Jumlah dosen per kelompok usia"></canvas></div></div>
+<div class="card span-5"><div class="card-head"><h2>Status kepegawaian</h2></div><div class="chart-box md"><canvas id="ch-status-dosen" role="img" aria-label="Status kepegawaian dosen tetap"></canvas></div></div>
+<div class="card span-12"><div class="card-head"><h2>Gender pada tiap jenjang jabatan</h2></div><p class="find" id="f-jk"></p><div class="chart-box md"><canvas id="ch-jk" role="img" aria-label="Porsi perempuan dan laki-laki per jabatan"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="karier" data-title="Jenjang karier"><div class="kpis four" id="regen-kpis"></div>
+<div class="grid"><div class="card span-7"><div class="card-head"><h2>Jenjang karier dosen tetap</h2><span class="legend-inline">Calon kenaikan: dosen bergelar doktor di jenjang di bawahnya</span></div><div class="pipeline" id="pipeline"></div></div>
+<div class="card span-5"><div class="card-head"><h2>Dosen bergelar doktor</h2></div><div class="table-wrap"><table class="tbl compact" id="tbl-tren-doktor"></table></div><p class="note">Data Mei 2026 memakai cakupan dosen yang sedikit berbeda, jadi dibaca sebagai arah.</p></div></div></div></section>
+
+<section class="page" data-group="Tenaga kependidikan" id="pg-tendik" data-title="Profil Tendik" data-sub="Tenaga kependidikan menurut DUK Tendik Desember 2026 (aktif dan tugas belajar)">
+<div class="tab" data-tab="komposisi" data-title="Komposisi"><div class="kpis four" id="tendik-kpis"></div>
+<div class="grid"><div class="card span-4"><div class="card-head"><h2>Pendidikan terakhir</h2></div><div class="chart-box md"><canvas id="ch-t-pend" role="img" aria-label="Tendik menurut pendidikan"></canvas></div></div>
+<div class="card span-4"><div class="card-head"><h2>Status kepegawaian</h2></div><div class="chart-box md"><canvas id="ch-t-status" role="img" aria-label="Tendik menurut status"></canvas></div></div>
+<div class="card span-4"><div class="card-head"><h2>Jabatan</h2></div><div class="chart-box md"><canvas id="ch-t-jab" role="img" aria-label="Tendik menurut jabatan"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="perubahan" data-title="Perubahan 2025–2026"><div class="grid"><div class="card span-12"><div class="card-head"><h2>Januari 2025 dan Desember 2026</h2><div class="seg" id="seg-tendik"></div></div><div class="chart-box lg"><canvas id="ch-tren-tendik" role="img" aria-label="Perubahan jumlah tendik"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="usia" data-title="Usia dan jabatan fungsional"><div class="grid"><div class="card span-6"><div class="card-head"><h2>Usia tenaga kependidikan</h2></div><div class="chart-box md"><canvas id="ch-t-usia" role="img" aria-label="Tendik menurut usia"></canvas></div></div>
+<div class="card span-6"><div class="card-head"><h2>Jabatan fungsional tertentu</h2></div><div class="chart-box md"><canvas id="ch-jft-jenis" role="img" aria-label="Jenis jabatan fungsional tendik"></canvas></div></div></div></div></section>
+
+<section class="page" data-group="Kinerja" id="pg-bkd" data-title="Kinerja BKD" data-sub="Beban kerja dosen enam semester dari SISTER"><div class="filterbar"><label for="sel-sem">Semester</label><select id="sel-sem" class="inline"></select><div class="mini-grid three" id="bkd-kpis"></div></div>
+
+<div class="tab" data-tab="tren" data-title="Kepatuhan"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Dosen yang memenuhi BKD</h2><span class="hint">Klik titik untuk memilih semester</span></div><div class="chart-box md"><canvas id="ch-bkd" role="img" aria-label="Persentase dosen memenuhi BKD per semester"></canvas></div></div>
+<div class="card span-5"><div class="card-head"><h2>Memenuhi BKD per fakultas</h2><span class="hint">Sumbu dimulai dari 80%</span></div><div class="chart-box md"><canvas id="ch-bkd-fak" role="img" aria-label="Kepatuhan BKD per fakultas"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="beban" data-title="Beban kerja"><div class="grid"><div class="card span-12"><div class="card-head"><h2>Komposisi beban kerja (median SKS)</h2></div><div class="chart-box md"><canvas id="ch-bkd-komp" role="img" aria-label="Median SKS per kelompok dosen"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="sebab" data-title="Sebab tidak memenuhi"><div class="grid"><div class="card span-8"><div class="card-head"><h2>Sebab tidak memenuhi per semester</h2></div><p class="find" id="f-sebab"></p><div class="chart-box md"><canvas id="ch-sebab" role="img" aria-label="Jumlah dosen tidak memenuhi menurut sebab"></canvas></div></div>
+<div class="card span-4"><div class="card-head"><h2>Semester terpilih</h2></div><div class="table-wrap"><table class="tbl compact" id="tbl-bkd-sebab"></table></div></div></div></div></section>
+
+<section class="page" data-group="Analisis" id="pg-diagnostik" data-title="Analisis Diagnostik" data-sub="Mengapa capaian berada di posisi sekarang">
+<div class="tab" data-tab="kesenjangan" data-title="Letak kesenjangan"><div class="grid"><div class="card span-6"><div class="card-head"><h2>Selisih jumlah doktor terhadap 50%</h2></div><p class="find" id="f-gap-s3"></p><div class="chart-box lg"><canvas id="ch-gap-s3" role="img" aria-label="Kelebihan atau kekurangan doktor per fakultas"></canvas></div></div>
+<div class="card span-6"><div class="card-head"><h2>Selisih Guru Besar + Lektor Kepala terhadap 30%</h2></div><p class="find" id="f-gap-gblk"></p><div class="chart-box lg"><canvas id="ch-gap-gblk" role="img" aria-label="Kelebihan atau kekurangan GB + LK per fakultas"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="akar" data-title="Akar masalah"><div class="grid"><div class="card span-6"><div class="card-head"><h2>Doktor menurut kelompok usia</h2></div><p class="find" id="f-s3-usia"></p><div class="chart-box md"><canvas id="ch-s3-usia" role="img" aria-label="Dosen doktor dan nondoktor per usia"></canvas></div></div>
+<div class="card span-6"><div class="card-head"><h2>Dosen muda dan porsi doktor per fakultas</h2></div><p class="find" id="f-muda"></p><div class="chart-box md"><canvas id="ch-muda" role="img" aria-label="Porsi dosen muda dibanding porsi doktor"></canvas></div></div>
+<div class="card span-12"><div class="card-head"><h2>Usia dan jabatan akademik</h2></div><p class="find" id="f-hm-usia"></p><div class="heatmap hm-usia" id="hm-usia"></div></div></div></div>
+
+<div class="tab" data-tab="kenaikan" data-title="Kenaikan jabatan"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Jabatan yang diperoleh per tahun</h2></div><p class="find" id="f-tmt"></p><div class="chart-box md"><canvas id="ch-tmt" role="img" aria-label="Jumlah jabatan Guru Besar dan Lektor Kepala per tahun"></canvas></div><p class="note">Dihitung dari TMT jabatan dosen yang masih aktif. Lektor Kepala yang sudah menjadi Guru Besar tidak terhitung lagi sebagai Lektor Kepala, sehingga angka tahun-tahun awal lebih kecil dari kenyataan.</p></div>
+<div class="card span-5"><div class="card-head"><h2>Perubahan September ke Desember 2026</h2></div><p class="find" id="f-arus"></p><div class="chart-box md"><canvas id="ch-arus" role="img" aria-label="Perpindahan jabatan September ke Desember"></canvas></div></div>
+<div class="card span-12"><div class="card-head"><h2>Lama di jenjang yang sama, dosen bergelar doktor</h2></div><p class="find" id="f-lama"></p><div class="chart-box md"><canvas id="ch-lama" role="img" aria-label="Lama di jenjang jabatan"></canvas></div></div></div></div></section>
+
+<section class="page" data-group="Analisis" id="pg-prediktif" data-title="Analisis Prediktif" data-sub="Perkiraan sampai 2029 dan sesudahnya menurut skenario">
+<div class="tab" data-tab="proyeksi" data-title="Proyeksi kualifikasi"><div class="grid"><div class="card span-6"><div class="card-head"><h2>Proyeksi Guru Besar + Lektor Kepala</h2></div><p class="find" id="f-pro-gblk"></p><div class="chart-box lg"><canvas id="ch-pro-gblk" role="img" aria-label="Proyeksi porsi GB + LK"></canvas></div></div>
+<div class="card span-6"><div class="card-head"><h2>Proyeksi dosen bergelar doktor</h2></div><p class="find" id="f-pro-s3"></p><div class="chart-box lg"><canvas id="ch-pro-s3" role="img" aria-label="Proyeksi porsi doktor"></canvas></div></div>
+<p class="note span-12">Asumsi: jumlah dosen tetap 1.231 karena yang pensiun diganti dosen baru berjenjang awal dan belum doktor; perpindahan dan pengunduran diri tidak dihitung. Laju saat ini memakai rata-rata TMT jabatan 2024–2026.</p></div></div>
+
+<div class="tab" data-tab="pensiun" data-title="Gelombang pensiun"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Pensiun per tahun sampai 2036</h2><div class="seg" id="seg-pensiun"></div></div><p class="find" id="f-pens10"></p><div class="chart-box lg"><canvas id="ch-pensiun10" role="img" aria-label="Perkiraan pensiun per tahun"></canvas></div><p class="note">Batas usia 65 tahun untuk dosen, 70 tahun untuk Guru Besar, dan 58 tahun untuk tendik tetap (60 tahun untuk jabatan fungsional ahli madya dan guru). Jabatan dianggap tetap seperti sekarang. Tahun 2026 hanya bulan Desember.</p></div>
+<div class="card span-5"><div class="card-head"><h2>Pensiun dosen per fakultas, Des 2026–2029</h2></div><div class="chart-box lg"><canvas id="ch-pensiun-fak" role="img" aria-label="Dosen pensiun per fakultas"></canvas></div></div>
+<div class="card span-12"><div class="card-head"><h2>Porsi Guru Besar + Lektor Kepala: sekarang dan 2029 tanpa kenaikan jabatan</h2></div><p class="find" id="f-dumb"></p><div class="chart-box md"><canvas id="ch-dumb" role="img" aria-label="Perubahan porsi GB + LK per fakultas"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="prodi" data-title="Ketahanan program studi"><div class="grid"><div class="card span-6"><div class="card-head"><h2>Guru Besar pada program doktor, sekarang dan 2029</h2></div><p class="find" id="f-dok29"></p><div class="chart-box xl"><canvas id="ch-dok29" role="img" aria-label="Guru Besar per program doktor sekarang dan 2029"></canvas></div></div>
+<div class="card span-6"><div class="card-head"><h2>Program studi yang akan di bawah 5 dosen tetap</h2></div><p class="find" id="f-prodi29"></p><div class="table-wrap"><table class="tbl compact" id="tbl-prodi29"></table></div><p class="note">Homebase menurut DUK Desember 2026, belum ada pengganti dosen yang pensiun. Jumlahnya dapat berbeda dengan PDDikti.</p></div></div></div></section>
+
+<section class="page" data-group="Analisis" id="pg-preskriptif" data-title="Analisis Preskriptif" data-sub="Langkah yang diperlukan untuk mencapai target">
+<div class="tab" data-tab="rekomendasi" data-title="Rekomendasi"><div class="grid"><div class="card span-12"><div class="card-head"><h2>Prioritas tindakan</h2><span class="tag">Usulan untuk dibahas pimpinan</span></div><ol class="recs" id="recs"></ol></div></div></div>
+
+<div class="tab" data-tab="simulasi" data-title="Simulasi target"><div class="grid"><div class="card span-4"><div class="card-head"><h2>Atur skenario</h2></div><div class="presets" id="presets"></div><div id="sliders" class="sliders"></div><p class="note">Angka per tahun selama 2027–2029. Dosen tetap dianggap 1.231 orang dan pensiun sudah diperhitungkan.</p></div>
+<div class="card span-8"><div class="card-head"><h2>Hasil skenario</h2></div><p class="find" id="f-sim"></p><div class="sim-out" id="sim-out"></div><div class="chart-box md"><canvas id="ch-sim" role="img" aria-label="Hasil simulasi"></canvas></div></div></div></div>
+
+<div class="tab" data-tab="calon" data-title="Kecukupan calon"><div class="grid"><div class="card span-7"><div class="card-head"><h2>Kebutuhan sampai 2029 dan ketersediaan calon</h2></div><p class="find" id="f-calon"></p><div class="chart-box md"><canvas id="ch-calon" role="img" aria-label="Kebutuhan dibanding calon"></canvas></div></div>
+<div class="card span-5"><div class="card-head"><h2>Cara membaca</h2></div><div class="table-wrap"><table class="tbl compact" id="tbl-calon"></table></div><p class="note">Calon siap: dosen tugas belajar untuk doktor; dosen bergelar doktor yang sudah 2 tahun atau lebih di jenjangnya untuk Guru Besar dan Lektor Kepala. Angka kredit dan publikasi belum diperhitungkan.</p></div></div></div>
+
+<div class="tab" data-tab="fakultas" data-title="Pembagian per fakultas"><div class="grid"><div class="card span-6"><div class="card-head"><h2>Prioritas fakultas</h2></div><p class="find" id="f-prio"></p><div class="chart-box lg"><canvas id="ch-prio" role="img" aria-label="Prioritas fakultas menurut kekurangan"></canvas></div></div>
+<div class="card span-6"><div class="card-head"><h2>Usulan pembagian target sampai 2029</h2><div class="seg" id="seg-alok"></div></div><p class="find" id="f-alok"></p><div class="chart-box lg"><canvas id="ch-alok" role="img" aria-label="Pembagian target per fakultas"></canvas></div><p class="note">Target universitas dibagi menurut jumlah calon di tiap fakultas: dosen nondoktor di bawah 50 tahun, Lektor Kepala bergelar doktor, dan Lektor bergelar doktor.</p></div></div></div></section>
+
+<section class="page" data-group="Rencana dan tata kelola" id="pg-rencana" data-title="Rencana Pengembangan" data-sub="Peta jalan pengembangan SDM 2026–2029 berdasarkan Renstra UNJ 2025–2029">
+<div class="tab" data-tab="dosen" data-title="Dosen"><div class="meters" id="met-dosen"></div>
+<div class="grid"><div class="card span-12"><div class="card-head"><h2>Peta jalan pengembangan dosen 2026–2029</h2><span class="hint">Pilih program untuk melihat langkahnya</span></div><div class="roadmap" id="rm-dosen"></div></div></div>
+<div class="card prog-detail" id="pd-dosen"></div></div>
+
+<div class="tab" data-tab="tendik" data-title="Tenaga kependidikan"><div class="meters" id="met-tendik"></div>
+<div class="grid"><div class="card span-12"><div class="card-head"><h2>Peta jalan pengembangan tenaga kependidikan 2026–2029</h2><span class="hint">Pilih program untuk melihat langkahnya</span></div><div class="roadmap" id="rm-tendik"></div></div></div>
+<div class="card prog-detail" id="pd-tendik"></div></div></section>
+
+<section class="page" data-group="Rencana dan tata kelola" id="pg-tatakelola" data-title="Tata Kelola SDM" data-sub="Siklus PPEPP, fungsi manajemen, dan dokumen kebijakan">
+<div class="tab" data-tab="siklus" data-title="Siklus dan akuntabilitas"><div class="kpis three" id="akun-kpis"></div>
+<div class="card"><div class="card-head"><h2>Siklus pengelolaan SDM (PPEPP)</h2></div><ol class="cycle" id="cycle"></ol></div></div>
+
+<div class="tab" data-tab="fungsi" data-title="Fungsi manajemen"><div class="grid"><div class="card span-12"><div class="card-head"><h2>Fungsi manajemen</h2></div><div class="fungsi" id="fungsi"></div></div></div></div>
+
+<div class="tab" data-tab="dokumen" data-title="Dokumen dan sistem"><div class="grid"><div class="card span-8"><div class="card-head"><h2>Dokumen kebijakan</h2></div><div class="table-wrap"><table class="tbl compact" id="tbl-dokumen"></table></div></div>
+<div class="card span-4"><div class="card-head"><h2>Sistem informasi pendukung</h2></div><div class="chips" id="chips"></div></div></div></div></section>
+
+<section class="page" data-group="Rencana dan tata kelola" id="pg-sumber" data-title="Sumber dan Metode" data-sub="Sumber data dan catatan metodologi"><div class="grid"><div class="card span-6"><div class="card-head"><h2>Sumber data</h2></div><ul class="sources" id="sources"></ul></div>
+<div class="card span-6"><div class="card-head"><h2>Catatan metode</h2></div><ul class="sources"><li>Dosen tetap dihitung dari status PNS, PPPK, dan dosen tetap PTNBH yang aktif atau tugas belajar.</li><li>Ambang batas mengikuti IAPT 4.1 untuk PTNBH.</li><li>Target dosen bergelar S3 mengikuti IKK 8.6.1 Renstra.</li><li>Analisis diagnostik memakai usia, pendidikan, jabatan, dan TMT jabatan dari DUK.</li><li>Proyeksi adalah perhitungan skenario, bukan ramalan pasti: pensiun dihitung dari tanggal lahir, kenaikan jabatan dari laju 2024–2026 atau target Renstra.</li><li>Rekomendasi adalah usulan berdasarkan data, belum menjadi keputusan pimpinan.</li><li>Dashboard hanya memuat angka rekap, tanpa data pribadi dosen dan tenaga kependidikan.</li></ul></div></div></section>
     </main>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="data/data.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="data/data.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>
