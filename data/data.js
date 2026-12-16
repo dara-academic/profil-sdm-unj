@@ -2,10 +2,10 @@
 window.SDM_DATA = {
  "meta": {
   "judul": "Profil Sumber Daya Manusia Universitas Negeri Jakarta",
-  "diperbarui": "29 Oktober 2026",
+  "diperbarui": "16 Desember 2026",
   "sumber": [
-   "DUK Dosen September 2026 (Direktorat SDM UNJ)",
-   "Rekapitulasi Data Tendik per 8 Oktober 2026",
+   "DUK Dosen Desember 2026 (Direktorat SDM UNJ), dosen berstatus aktif dan tugas belajar",
+   "DUK Tendik Desember 2026 (Direktorat SDM UNJ), tendik berstatus aktif dan tugas belajar",
    "Rekap BKD enam semester dari SISTER, Ganjil 2023/2024 sampai Genap 2025/2026",
    "Renstra UNJ 2025–2029 (IKK 8.6.1–8.6.8, subbab 3.4.5.3, Gambar 1.22)",
    "PDDikti Oktober 2026",
@@ -14,24 +14,26 @@ window.SDM_DATA = {
   ]
  },
  "kpi": {
-  "dosen": 1249,
-  "tendik": 770,
-  "doktor": 466,
-  "doktor_pct": 37.3,
+  "dosen": 1231,
+  "tendik": 759,
+  "doktor": 472,
+  "doktor_pct": 38.3,
   "gb": 141,
-  "lk": 231,
-  "gblk_pct": 29.8,
-  "ja_pct": 85.3,
-  "tanpa_jabatan": 184,
-  "cpns25": 173,
+  "lk": 230,
+  "gblk_pct": 30.1,
+  "ja_pct": 99.4,
+  "tanpa_jabatan": 7,
+  "cpns25": 1,
   "bkd_pct": 98.6,
   "bkd_sem": "Genap 2025/2026",
   "bkd_awal_pct": 93.1,
   "bkd_awal_sem": "Ganjil 2023/2024",
-  "tendik_s1_pct": 50.3,
-  "tendik_s2_pct": 5.2,
-  "tendik_jft": 103,
-  "pppk": 81
+  "tendik_s1_pct": 48.6,
+  "tendik_s2_pct": 7.2,
+  "tendik_jft": 117,
+  "pppk": 81,
+  "ja_sebelum_pct": 85.4,
+  "ja_sebelum_periode": "September 2026"
  },
  "indikator": [
   {
@@ -40,10 +42,10 @@ window.SDM_DATA = {
    "rumus": "Dosen tidak tetap ÷ seluruh dosen",
    "ambang_terakreditasi": "Paling tinggi 40%",
    "ambang_unggul": "Paling tinggi 40%",
-   "capaian": "3,0% (39 dari 1.288 dosen)",
+   "capaian": "3,1% (39 dari 1.270 dosen)",
    "status_terakreditasi": "Memenuhi",
    "status_unggul": "Memenuhi",
-   "sumber_capaian": "DUK Dosen September 2026",
+   "sumber_capaian": "DUK Dosen Desember 2026",
    "tabel_lkpt": "Tabel 6"
   },
   {
@@ -55,7 +57,7 @@ window.SDM_DATA = {
    "capaian": "11 program doktor; semua punya minimal 2 Guru Besar; 10 dari 11 mencapai 50% (S3 Ilmu Akuntansi 40%)",
    "status_terakreditasi": "Memenuhi",
    "status_unggul": "Belum memenuhi",
-   "sumber_capaian": "DUK Dosen September 2026",
+   "sumber_capaian": "DUK Dosen Desember 2026",
    "tabel_lkpt": "Tabel 7"
   },
   {
@@ -64,10 +66,10 @@ window.SDM_DATA = {
    "rumus": "Dosen tetap S3 ÷ seluruh dosen tetap",
    "ambang_terakreditasi": "Tidak ada ambang angka",
    "ambang_unggul": "Minimal 50% (PTNBH)",
-   "capaian": "37,3% (466 dari 1.249)",
+   "capaian": "38,3% (472 dari 1.231)",
    "status_terakreditasi": "Tidak ada ambang",
    "status_unggul": "Belum memenuhi",
-   "sumber_capaian": "DUK Dosen September 2026",
+   "sumber_capaian": "DUK Dosen Desember 2026",
    "tabel_lkpt": "Tabel 5"
   },
   {
@@ -76,10 +78,10 @@ window.SDM_DATA = {
    "rumus": "(GB + LK + L + AA) ÷ dosen tetap; untuk unggul (GB + LK) ÷ dosen tetap",
    "ambang_terakreditasi": "Minimal 90%",
    "ambang_unggul": "(GB + LK) minimal 30% (PTNBH)",
-   "capaian": "85,3% berjabatan akademik (1.065 dari 1.249); 173 dari 184 dosen yang belum berjabatan adalah CPNS angkatan 2025. GB + LK 29,8% (372 orang)",
-   "status_terakreditasi": "Belum memenuhi",
-   "status_unggul": "Belum memenuhi",
-   "sumber_capaian": "DUK Dosen September 2026",
+   "capaian": "99,4% berjabatan akademik (1.224 dari 1.231). GB + LK 30,1% (371 orang)",
+   "status_terakreditasi": "Memenuhi",
+   "status_unggul": "Memenuhi",
+   "sumber_capaian": "DUK Dosen Desember 2026",
    "tabel_lkpt": "Tabel 8"
   }
  ],
@@ -88,8 +90,8 @@ window.SDM_DATA = {
    "kunci": "s3",
    "indikator": "Dosen tetap bergelar S3",
    "rujukan": "IKK 8.6.1",
-   "capaian": 37.3,
-   "jumlah": 466,
+   "capaian": 38.3,
+   "jumlah": 472,
    "target": {
     "2026": 40,
     "2027": 41,
@@ -101,7 +103,7 @@ window.SDM_DATA = {
    "kunci": "gb",
    "indikator": "Guru Besar",
    "rujukan": "IKK 8.6.2",
-   "capaian": 11.3,
+   "capaian": 11.5,
    "jumlah": 141,
    "target": {
     "2026": 13,
@@ -114,8 +116,8 @@ window.SDM_DATA = {
    "kunci": "lk",
    "indikator": "Lektor Kepala",
    "rujukan": "IKK 8.6.3",
-   "capaian": 18.5,
-   "jumlah": 231,
+   "capaian": 18.7,
+   "jumlah": 230,
    "target": {
     "2026": 19,
     "2027": 20,
@@ -127,8 +129,8 @@ window.SDM_DATA = {
    "kunci": "tendik_s1",
    "indikator": "Tendik berkualifikasi S1",
    "rujukan": "Subbab 3.4.5.3",
-   "capaian": 50.3,
-   "jumlah": 387,
+   "capaian": 48.6,
+   "jumlah": 369,
    "target": {
     "2026": 49,
     "2027": 50,
@@ -140,8 +142,8 @@ window.SDM_DATA = {
    "kunci": "tendik_s2",
    "indikator": "Tendik berkualifikasi S2 ke atas",
    "rujukan": "Subbab 3.4.5.3",
-   "capaian": 5.2,
-   "jumlah": 40,
+   "capaian": 7.2,
+   "jumlah": 55,
    "target": {
     "2026": 8,
     "2027": 9,
@@ -153,68 +155,68 @@ window.SDM_DATA = {
  "kebutuhan": [
   {
    "tahun": 2026,
-   "t_s3": 500,
-   "t_gb": 163,
-   "t_lk": 238,
-   "s3": 36,
-   "gb": 22,
-   "lk": 32
+   "t_s3": 493,
+   "t_gb": 161,
+   "t_lk": 234,
+   "s3": 24,
+   "gb": 20,
+   "lk": 27
   },
   {
    "tahun": 2027,
-   "t_s3": 513,
-   "t_gb": 175,
-   "t_lk": 250,
-   "s3": 59,
-   "gb": 40,
-   "lk": 70
+   "t_s3": 505,
+   "t_gb": 173,
+   "t_lk": 247,
+   "s3": 46,
+   "gb": 38,
+   "lk": 66
   },
   {
    "tahun": 2028,
-   "t_s3": 525,
-   "t_gb": 188,
-   "t_lk": 263,
-   "s3": 95,
-   "gb": 64,
-   "lk": 122
+   "t_s3": 518,
+   "t_gb": 185,
+   "t_lk": 259,
+   "s3": 81,
+   "gb": 61,
+   "lk": 114
   },
   {
    "tahun": 2029,
-   "t_s3": 538,
-   "t_gb": 200,
-   "t_lk": 275,
-   "s3": 129,
-   "gb": 86,
-   "lk": 168
+   "t_s3": 530,
+   "t_gb": 197,
+   "t_lk": 271,
+   "s3": 114,
+   "gb": 83,
+   "lk": 160
   }
  ],
  "pensiun": [
   {
    "tahun": 2026,
-   "label": "2026 (Okt–Des)",
+   "label": "2026 (Des)",
    "dosen": 4,
-   "dosen_s3": 2,
+   "dosen_s3": 3,
    "guru_besar": 0,
    "lektor_kepala": 3,
-   "tendik_tetap": 10
+   "tendik_tetap": 1
   },
   {
    "tahun": 2027,
    "label": "2027",
-   "dosen": 19,
+   "dosen": 18,
    "dosen_s3": 10,
    "guru_besar": 6,
    "lektor_kepala": 8,
-   "tendik_tetap": 20
+   "tendik_tetap": 22
   },
   {
    "tahun": 2028,
    "label": "2028",
-   "dosen": 30,
-   "dosen_s3": 24,
+   "dosen": 27,
+   "dosen_s3": 22,
    "guru_besar": 11,
-   "lektor_kepala": 15,
-   "tendik_tetap": 17
+   "lektor_kepala": 13,
+   "tendik_tetap": 15
   },
   {
    "tahun": 2029,
@@ -223,170 +225,170 @@ window.SDM_DATA = {
    "dosen_s3": 21,
    "guru_besar": 10,
    "lektor_kepala": 12,
-   "tendik_tetap": 13
+   "tendik_tetap": 14
   }
  ],
  "fakultas": [
   {
    "kode": "FT",
    "nama": "Fakultas Teknik",
-   "dosen": 217,
-   "doktor": 65,
+   "dosen": 209,
+   "doktor": 58,
    "gb": 12,
-   "lk": 46,
-   "l": 76,
-   "aa": 28,
-   "tanpa": 55,
+   "lk": 39,
+   "l": 77,
+   "aa": 80,
+   "tanpa": 1,
    "tb": 4,
    "pppk": 11,
    "np": {
     "gb": 12,
-    "lk": 46,
-    "l": 75,
-    "aa": 18,
-    "tanpa": 55
+    "lk": 39,
+    "l": 76,
+    "aa": 70,
+    "tanpa": 1
    },
-   "pensiun": 22,
-   "lk_s3": 28,
-   "l_s3": 22
+   "pensiun": 18,
+   "lk_s3": 21,
+   "l_s3": 24
   },
   {
    "kode": "FBS",
    "nama": "Fakultas Bahasa dan Seni",
-   "dosen": 206,
-   "doktor": 64,
-   "gb": 15,
-   "lk": 25,
+   "dosen": 192,
+   "doktor": 53,
+   "gb": 8,
+   "lk": 22,
    "l": 81,
-   "aa": 66,
-   "tanpa": 19,
-   "tb": 2,
+   "aa": 79,
+   "tanpa": 2,
+   "tb": 9,
    "pppk": 8,
    "np": {
-    "gb": 15,
-    "lk": 25,
+    "gb": 8,
+    "lk": 22,
     "l": 81,
-    "aa": 58,
-    "tanpa": 19
+    "aa": 71,
+    "tanpa": 2
    },
-   "pensiun": 20,
-   "lk_s3": 19,
-   "l_s3": 24
+   "pensiun": 16,
+   "lk_s3": 17,
+   "l_s3": 25
   },
   {
    "kode": "FIP",
    "nama": "Fakultas Ilmu Pendidikan",
-   "dosen": 198,
-   "doktor": 86,
-   "gb": 32,
+   "dosen": 188,
+   "doktor": 85,
+   "gb": 26,
    "lk": 34,
-   "l": 41,
-   "aa": 52,
-   "tanpa": 39,
+   "l": 48,
+   "aa": 80,
+   "tanpa": 0,
    "tb": 2,
    "pppk": 15,
    "np": {
-    "gb": 32,
+    "gb": 26,
     "lk": 34,
-    "l": 41,
-    "aa": 37,
-    "tanpa": 39
+    "l": 48,
+    "aa": 65,
+    "tanpa": 0
    },
-   "pensiun": 14,
+   "pensiun": 12,
    "lk_s3": 29,
-   "l_s3": 16
+   "l_s3": 26
   },
   {
    "kode": "FISH",
    "nama": "Fakultas Ilmu Sosial dan Hukum",
-   "dosen": 161,
-   "doktor": 60,
-   "gb": 17,
-   "lk": 26,
-   "l": 50,
-   "aa": 41,
-   "tanpa": 27,
-   "tb": 4,
+   "dosen": 151,
+   "doktor": 55,
+   "gb": 15,
+   "lk": 23,
+   "l": 54,
+   "aa": 59,
+   "tanpa": 0,
+   "tb": 6,
    "pppk": 13,
    "np": {
-    "gb": 17,
-    "lk": 26,
-    "l": 50,
-    "aa": 28,
-    "tanpa": 27
+    "gb": 15,
+    "lk": 23,
+    "l": 54,
+    "aa": 46,
+    "tanpa": 0
    },
-   "pensiun": 7,
-   "lk_s3": 21,
-   "l_s3": 16
+   "pensiun": 4,
+   "lk_s3": 19,
+   "l_s3": 19
   },
   {
    "kode": "FMIPA",
    "nama": "Fakultas Matematika dan Ilmu Pengetahuan Alam",
-   "dosen": 160,
-   "doktor": 68,
-   "gb": 26,
-   "lk": 33,
-   "l": 42,
-   "aa": 34,
-   "tanpa": 25,
-   "tb": 6,
+   "dosen": 149,
+   "doktor": 60,
+   "gb": 19,
+   "lk": 31,
+   "l": 48,
+   "aa": 49,
+   "tanpa": 2,
+   "tb": 7,
    "pppk": 9,
    "np": {
-    "gb": 26,
-    "lk": 33,
-    "l": 42,
-    "aa": 25,
-    "tanpa": 25
+    "gb": 19,
+    "lk": 31,
+    "l": 48,
+    "aa": 40,
+    "tanpa": 2
    },
-   "pensiun": 8,
-   "lk_s3": 24,
-   "l_s3": 13
+   "pensiun": 7,
+   "lk_s3": 22,
+   "l_s3": 17
   },
   {
    "kode": "FEB",
    "nama": "Fakultas Ekonomi dan Bisnis",
-   "dosen": 149,
-   "doktor": 55,
-   "gb": 22,
-   "lk": 22,
-   "l": 45,
-   "aa": 52,
-   "tanpa": 8,
+   "dosen": 145,
+   "doktor": 53,
+   "gb": 19,
+   "lk": 24,
+   "l": 42,
+   "aa": 59,
+   "tanpa": 1,
    "tb": 6,
    "pppk": 11,
    "np": {
-    "gb": 22,
-    "lk": 22,
-    "l": 45,
-    "aa": 41,
-    "tanpa": 8
+    "gb": 19,
+    "lk": 24,
+    "l": 42,
+    "aa": 48,
+    "tanpa": 1
    },
    "pensiun": 4,
-   "lk_s3": 14,
-   "l_s3": 17
+   "lk_s3": 17,
+   "l_s3": 15
   },
   {
    "kode": "FIKK",
    "nama": "Fakultas Ilmu Keolahragaan dan Kesehatan",
-   "dosen": 111,
-   "doktor": 57,
+   "dosen": 112,
+   "doktor": 58,
    "gb": 16,
    "lk": 35,
-   "l": 25,
-   "aa": 25,
-   "tanpa": 10,
-   "tb": 2,
+   "l": 27,
+   "aa": 33,
+   "tanpa": 1,
+   "tb": 1,
    "pppk": 12,
    "np": {
     "gb": 16,
     "lk": 35,
-    "l": 25,
-    "aa": 13,
-    "tanpa": 10
+    "l": 27,
+    "aa": 21,
+    "tanpa": 1
    },
-   "pensiun": 9,
-   "lk_s3": 25,
-   "l_s3": 11
+   "pensiun": 10,
+   "lk_s3": 24,
+   "l_s3": 14
   },
   {
    "kode": "FPsi",
@@ -398,7 +400,7 @@ window.SDM_DATA = {
    "l": 7,
    "aa": 28,
    "tanpa": 0,
-   "tb": 3,
+   "tb": 2,
    "pppk": 2,
    "np": {
     "gb": 1,
@@ -410,22 +412,45 @@ window.SDM_DATA = {
    "pensiun": 0,
    "lk_s3": 9,
    "l_s3": 0
+  },
+  {
+   "kode": "SPs",
+   "nama": "Sekolah Pascasarjana",
+   "dosen": 39,
+   "doktor": 39,
+   "gb": 25,
+   "lk": 12,
+   "l": 2,
+   "aa": 0,
+   "tanpa": 0,
+   "tb": 0,
+   "pppk": 0,
+   "np": {
+    "gb": 25,
+    "lk": 12,
+    "l": 2,
+    "aa": 0,
+    "tanpa": 0
+   },
+   "pensiun": 9,
+   "lk_s3": 12,
+   "l_s3": 2
   }
  ],
  "jabatan": {
   "semua": {
    "gb": 141,
-   "lk": 231,
-   "l": 367,
-   "aa": 326,
-   "tanpa": 184
+   "lk": 230,
+   "l": 386,
+   "aa": 467,
+   "tanpa": 7
   },
   "tanpa_pppk": {
    "gb": 141,
-   "lk": 231,
-   "l": 366,
-   "aa": 246,
-   "tanpa": 184
+   "lk": 230,
+   "l": 385,
+   "aa": 387,
+   "tanpa": 7
   }
  },
  "doktor": [
@@ -2115,13 +2140,13 @@ window.SDM_DATA = {
   {
    "kelompok": "Status",
    "kategori": "Pegawai PNS",
-   "jumlah": 242,
+   "jumlah": 236,
    "urut": 2
   },
   {
    "kelompok": "Status",
    "kategori": "Tendik Tidak Tetap",
-   "jumlah": 134,
+   "jumlah": 129,
    "urut": 3
   },
   {
@@ -2145,56 +2170,68 @@ window.SDM_DATA = {
   {
    "kelompok": "Pendidikan",
    "kategori": "S3",
-   "jumlah": 2,
+   "jumlah": 3,
    "urut": 7
   },
   {
    "kelompok": "Pendidikan",
    "kategori": "S2",
-   "jumlah": 38,
+   "jumlah": 52,
    "urut": 8
   },
   {
    "kelompok": "Pendidikan",
    "kategori": "S1",
-   "jumlah": 387,
+   "jumlah": 369,
    "urut": 9
   },
   {
    "kelompok": "Pendidikan",
    "kategori": "D3",
-   "jumlah": 57,
+   "jumlah": 56,
    "urut": 10
   },
   {
    "kelompok": "Pendidikan",
-   "kategori": "SLTA",
-   "jumlah": 265,
+   "kategori": "D1 dan D2",
+   "jumlah": 4,
    "urut": 11
   },
   {
    "kelompok": "Pendidikan",
-   "kategori": "SLTP",
-   "jumlah": 3,
+   "kategori": "SLTA",
+   "jumlah": 256,
    "urut": 12
   },
   {
    "kelompok": "Pendidikan",
-   "kategori": "SD",
-   "jumlah": 18,
+   "kategori": "SLTP",
+   "jumlah": 12,
    "urut": 13
+  },
+  {
+   "kelompok": "Pendidikan",
+   "kategori": "SD",
+   "jumlah": 6,
+   "urut": 14
+  },
+  {
+   "kelompok": "Pendidikan",
+   "kategori": "Tidak tercatat",
+   "jumlah": 1,
+   "urut": 15
   },
   {
    "kelompok": "Jabatan",
    "kategori": "Jabatan fungsional tertentu",
-   "jumlah": 103,
-   "urut": 14
+   "jumlah": 117,
+   "urut": 16
   },
   {
    "kelompok": "Jabatan",
    "kategori": "Jabatan pelaksana atau lainnya",
-   "jumlah": 667,
-   "urut": 15
+   "jumlah": 642,
+   "urut": 17
   }
  ],
  "tren": {
@@ -2253,11 +2290,11 @@ window.SDM_DATA = {
     "urut": 6,
     "periode": "Sep 2026",
     "sumber": "DUK Dosen September 2026",
-    "guru_besar": 141,
-    "lektor_kepala": 231,
-    "lektor": 367,
-    "asisten_ahli": 326,
-    "belum_berjabatan": 184
+    "guru_besar": 139,
+    "lektor_kepala": 230,
+    "lektor": 365,
+    "asisten_ahli": 323,
+    "belum_berjabatan": 181
    },
    {
     "urut": 7,
@@ -2268,6 +2305,16 @@ window.SDM_DATA = {
     "lektor": 400,
     "asisten_ahli": 313,
     "belum_berjabatan": 188
+   },
+   {
+    "urut": 8,
+    "periode": "Des 2026",
+    "sumber": "DUK Dosen Desember 2026",
+    "guru_besar": 141,
+    "lektor_kepala": 230,
+    "lektor": 386,
+    "asisten_ahli": 467,
+    "belum_berjabatan": 7
    }
   ],
   "doktor": [
@@ -2283,8 +2330,16 @@ window.SDM_DATA = {
     "urut": 2,
     "periode": "Sep 2026",
     "sumber": "DUK Dosen September 2026",
-    "dosen": 1249,
-    "doktor": 466,
+    "dosen": 1238,
+    "doktor": 462,
+    "tanpa_data": 0
+   },
+   {
+    "urut": 3,
+    "periode": "Des 2026",
+    "sumber": "DUK Dosen Desember 2026",
+    "dosen": 1231,
+    "doktor": 472,
     "tanpa_data": 0
    }
   ],
@@ -2301,9 +2356,9 @@ window.SDM_DATA = {
     "kelompok": "Pendidikan",
     "kategori": "S2 ke atas",
     "urut": 1,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 40
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 55
    },
    {
     "kelompok": "Pendidikan",
@@ -2317,9 +2372,9 @@ window.SDM_DATA = {
     "kelompok": "Pendidikan",
     "kategori": "S1",
     "urut": 2,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 387
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 369
    },
    {
     "kelompok": "Pendidikan",
@@ -2333,9 +2388,9 @@ window.SDM_DATA = {
     "kelompok": "Pendidikan",
     "kategori": "Diploma",
     "urut": 3,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 57
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 60
    },
    {
     "kelompok": "Pendidikan",
@@ -2349,9 +2404,9 @@ window.SDM_DATA = {
     "kelompok": "Pendidikan",
     "kategori": "SLTA",
     "urut": 4,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 265
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 256
    },
    {
     "kelompok": "Pendidikan",
@@ -2365,9 +2420,25 @@ window.SDM_DATA = {
     "kelompok": "Pendidikan",
     "kategori": "SLTP ke bawah",
     "urut": 5,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 21
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 18
+   },
+   {
+    "kelompok": "Pendidikan",
+    "kategori": "Tidak tercatat",
+    "urut": 6,
+    "periode": "Jan 2025",
+    "sumber": "Data olah tendik Januari 2025",
+    "jumlah": 0
+   },
+   {
+    "kelompok": "Pendidikan",
+    "kategori": "Tidak tercatat",
+    "urut": 6,
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 1
    },
    {
     "kelompok": "Status",
@@ -2381,9 +2452,9 @@ window.SDM_DATA = {
     "kelompok": "Status",
     "kategori": "PNS",
     "urut": 1,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 242
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 236
    },
    {
     "kelompok": "Status",
@@ -2397,8 +2468,8 @@ window.SDM_DATA = {
     "kelompok": "Status",
     "kategori": "PPPK",
     "urut": 2,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
     "jumlah": 341
    },
    {
@@ -2413,8 +2484,8 @@ window.SDM_DATA = {
     "kelompok": "Status",
     "kategori": "Tetap non-ASN",
     "urut": 3,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
     "jumlah": 40
    },
    {
@@ -2429,8 +2500,8 @@ window.SDM_DATA = {
     "kelompok": "Status",
     "kategori": "PKWT",
     "urut": 4,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
     "jumlah": 13
    },
    {
@@ -2445,9 +2516,9 @@ window.SDM_DATA = {
     "kelompok": "Status",
     "kategori": "Tidak tetap atau honorer",
     "urut": 5,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 134
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 129
    },
    {
     "kelompok": "Jabatan",
@@ -2461,9 +2532,9 @@ window.SDM_DATA = {
     "kelompok": "Jabatan",
     "kategori": "Jabatan fungsional tertentu",
     "urut": 1,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 103
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 117
    },
    {
     "kelompok": "Jabatan",
@@ -2477,9 +2548,9 @@ window.SDM_DATA = {
     "kelompok": "Jabatan",
     "kategori": "Jabatan pelaksana atau lainnya",
     "urut": 2,
-    "periode": "Okt 2026",
-    "sumber": "Rekapitulasi Data Tendik per 8 Oktober 2026",
-    "jumlah": 667
+    "periode": "Des 2026",
+    "sumber": "DUK Tendik Desember 2026",
+    "jumlah": 642
    }
   ]
  },
@@ -2595,7 +2666,7 @@ window.SDM_DATA = {
   {
    "prodi": "Pendidikan Profesi Guru",
    "jenjang": "Profesi",
-   "fakultas": "FT",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 1,
    "lk": 2,
@@ -3234,7 +3305,7 @@ window.SDM_DATA = {
   {
    "prodi": "Linguistik Terapan",
    "jenjang": "S2",
-   "fakultas": "FBS",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 2,
    "lk": 3,
@@ -3252,7 +3323,7 @@ window.SDM_DATA = {
   {
    "prodi": "Manajemen Lingkungan",
    "jenjang": "S2",
-   "fakultas": "FMIPA",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 2,
    "lk": 2,
@@ -3270,7 +3341,7 @@ window.SDM_DATA = {
   {
    "prodi": "Manajemen Pendidikan Tinggi",
    "jenjang": "S2",
-   "fakultas": "FIP",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 4,
    "lk": 0,
@@ -3387,7 +3458,7 @@ window.SDM_DATA = {
   {
    "prodi": "Pendidikan Lingkungan",
    "jenjang": "S2",
-   "fakultas": "FISH",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 2,
    "lk": 2,
@@ -3450,7 +3521,7 @@ window.SDM_DATA = {
   {
    "prodi": "Penelitian Dan Evaluasi Pendidikan",
    "jenjang": "S2",
-   "fakultas": "FIP",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 2,
    "lk": 2,
@@ -3495,7 +3566,7 @@ window.SDM_DATA = {
   {
    "prodi": "Linguistik Terapan",
    "jenjang": "S3",
-   "fakultas": "FBS",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 4,
    "lk": 1,
@@ -3522,7 +3593,7 @@ window.SDM_DATA = {
   {
    "prodi": "Pendidikan Kependudukan dan Lingkungan Hidup",
    "jenjang": "S3",
-   "fakultas": "FISH",
+   "fakultas": "SPs",
    "dosen": 6,
    "gb": 5,
    "lk": 0,
@@ -3558,7 +3629,7 @@ window.SDM_DATA = {
   {
    "prodi": "Penelitian Dan Evaluasi Pendidikan",
    "jenjang": "S3",
-   "fakultas": "FIP",
+   "fakultas": "SPs",
    "dosen": 5,
    "gb": 4,
    "lk": 1,
@@ -3578,51 +3649,51 @@ window.SDM_DATA = {
   "usia": [
    {
     "kelompok": "di bawah 35",
-    "jumlah": 353
+    "jumlah": 346
    },
    {
     "kelompok": "35–44",
-    "jumlah": 322
+    "jumlah": 324
    },
    {
     "kelompok": "45–54",
-    "jumlah": 298
+    "jumlah": 293
    },
    {
     "kelompok": "55–64",
-    "jumlah": 229
+    "jumlah": 223
    },
    {
     "kelompok": "65 ke atas",
-    "jumlah": 47
+    "jumlah": 45
    }
   ],
   "t_usia": [
    {
     "kelompok": "di bawah 30",
-    "jumlah": 105
+    "jumlah": 99
    },
    {
     "kelompok": "30–39",
-    "jumlah": 255
+    "jumlah": 252
    },
    {
     "kelompok": "40–49",
-    "jumlah": 256
+    "jumlah": 258
    },
    {
     "kelompok": "50–57",
-    "jumlah": 147
+    "jumlah": 146
    },
    {
     "kelompok": "58 ke atas",
-    "jumlah": 7
+    "jumlah": 4
    }
   ],
   "status": [
    {
     "status": "Dosen PNS",
-    "jumlah": 1157
+    "jumlah": 1138
    },
    {
     "status": "Dosen PPPK",
@@ -3630,32 +3701,36 @@ window.SDM_DATA = {
    },
    {
     "status": "Dosen tetap PTNBH",
-    "jumlah": 11
+    "jumlah": 12
    }
   ],
   "pipeline": {
-   "tp": 184,
-   "cpns25": 173,
-   "aa": 326,
-   "l": 367,
-   "l_s3": 119,
-   "lk": 231,
-   "lk_s3": 169,
+   "tp": 7,
+   "cpns25": 1,
+   "aa": 467,
+   "l": 386,
+   "l_s3": 142,
+   "lk": 230,
+   "lk_s3": 170,
    "gb": 141,
-   "tb": 29,
-   "s2_muda": 635
+   "tb": 37,
+   "s2_muda": 621
   },
   "t_jft_jenis": [
    {
     "jenis": "Arsiparis",
+    "jumlah": 19
+   },
+   {
+    "jenis": "Pranata Laboratorium Pendidikan",
     "jumlah": 18
    },
    {
     "jenis": "Pustakawan",
-    "jumlah": 15
+    "jumlah": 17
    },
    {
-    "jenis": "Pranata Laboratorium Pendidikan",
+    "jenis": "Guru",
     "jumlah": 14
    },
    {
@@ -3664,7 +3739,7 @@ window.SDM_DATA = {
    },
    {
     "jenis": "Pranata Komputer",
-    "jumlah": 9
+    "jumlah": 10
    },
    {
     "jenis": "Asisten Perpustakaan",
@@ -3673,10 +3748,6 @@ window.SDM_DATA = {
    {
     "jenis": "Analis Sumber Daya Manusia Aparatur",
     "jumlah": 6
-   },
-   {
-    "jenis": "Guru",
-    "jumlah": 4
    }
   ]
  },
@@ -3685,26 +3756,26 @@ window.SDM_DATA = {
    {
     "kode": "D1",
     "program": "Penetapan jabatan akademik pertama",
-    "sasaran": "173 CPNS 2025 memperoleh jabatan Asisten Ahli; proporsi dosen berjabatan akademik kembali di atas 95%",
+    "sasaran": "7 dosen yang belum berjabatan memperoleh jabatan akademik pertama; proporsi dosen berjabatan akademik tetap di atas 95%",
     "kegiatan": "Inventarisasi berkas per fakultas, klinik pengusulan, penetapan sesuai kewenangan PTNBH, pemutakhiran SISTER dan PDDikti"
    },
    {
     "kode": "D2",
     "program": "Studi lanjut doktoral",
-    "sasaran": "Sekitar 33 doktor baru per tahun sampai 2029",
+    "sasaran": "Sekitar 38 doktor baru per tahun selama 2027–2029",
     "kegiatan": "Pemetaan dosen S2, skema pendanaan SFD, BPPTNBH, dan donor lain, pemantauan studi setiap semester"
    },
    {
     "kode": "D3",
     "program": "Percepatan Guru Besar",
-    "sasaran": "Sekitar 22 Guru Besar baru per tahun dari 169 Lektor Kepala bergelar doktor",
+    "sasaran": "Sekitar 28 Guru Besar baru per tahun selama 2027–2029 dari 170 Lektor Kepala bergelar doktor",
     "kegiatan": "Tim pendamping per fakultas, mentoring Guru Besar–Lektor Kepala, klinik publikasi bereputasi"
    },
    {
     "kode": "D4",
     "program": "Percepatan Lektor Kepala",
-    "sasaran": "Sekitar 42 Lektor Kepala baru per tahun",
-    "kegiatan": "Prioritas studi S3 bagi Lektor, pendampingan usulan bagi 119 Lektor bergelar doktor, hibah penelitian internal"
+    "sasaran": "Sekitar 54 Lektor Kepala baru per tahun selama 2027–2029",
+    "kegiatan": "Prioritas studi S3 bagi Lektor, pendampingan usulan bagi 142 Lektor bergelar doktor, hibah penelitian internal"
    },
    {
     "kode": "D5",
@@ -3729,7 +3800,7 @@ window.SDM_DATA = {
    {
     "kode": "T1",
     "program": "Peningkatan kualifikasi",
-    "sasaran": "S1 52% dan S2 11% pada 2029; tambahan sekitar 45 tendik S2",
+    "sasaran": "S1 52% dan S2 11% pada 2029; tambahan sekitar 29 tendik S2",
     "kegiatan": "Tugas belajar dan izin belajar, kerja sama program magister terapan"
    },
    {
@@ -3741,13 +3812,13 @@ window.SDM_DATA = {
    {
     "kode": "T3",
     "program": "Jabatan fungsional tertentu",
-    "sasaran": "Menambah tendik pada jabatan fungsional tertentu dari 103 orang",
+    "sasaran": "Menambah tendik pada jabatan fungsional tertentu dari 117 orang",
     "kegiatan": "Pemetaan jabatan pelaksana yang dapat dialihkan, uji kompetensi jabatan fungsional"
    },
    {
     "kode": "T4",
     "program": "Regenerasi dan suksesi",
-    "sasaran": "Pengganti tersedia bagi 60 tendik tetap yang pensiun sampai 2029",
+    "sasaran": "Pengganti tersedia bagi 52 tendik tetap yang pensiun sampai 2029",
     "kegiatan": "Daftar posisi kunci dan calon pengganti, rotasi dan magang jabatan, transfer pengetahuan"
    },
    {
